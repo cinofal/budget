@@ -1,0 +1,337 @@
+# Budget Bulanan — Panduan Pakai (Android & iPhone)
+
+Aplikasi buku kas di HP: catat pemasukan & pengeluaran harian, bandingkan dengan anggaran, cek porsi 50/30/20, dan pantau investasi. Bisa dipakai tanpa internet, dan semua data tersimpan **hanya di HP kamu**.
+
+Aplikasinya sama persis di Android dan iPhone. Bagian yang caranya berbeda ditandai **🤖 Android** dan **🍎 iPhone**, jadi cukup baca yang sesuai HP kamu.
+
+| | 🤖 Android | 🍎 iPhone |
+|---|---|---|
+| Browser | **Chrome** | **Safari** |
+| Install | ⋮ → **Instal aplikasi** | Bagikan → **Tambah ke Layar Utama** |
+| Cadangan tersimpan di | Folder **Download** → Google Drive | **File** → iCloud Drive / Google Drive |
+
+**Daftar isi**
+1. [Install di HP](#1-install-di-hp)
+2. [Pertama kali: atur anggaran](#2-pertama-kali-atur-anggaran)
+3. [Catat transaksi harian](#3-catat-transaksi-harian)
+4. [Baca rekap bulanan](#4-baca-rekap-bulanan)
+5. [Catat investasi](#5-catat-investasi)
+6. [Cadangan data & pindah HP](#6-cadangan-data--pindah-hp)
+7. [Rutinitas yang disarankan](#7-rutinitas-yang-disarankan)
+8. [Tanya jawab & kalau ada masalah](#8-tanya-jawab--kalau-ada-masalah)
+9. [Untuk pemilik: upload & update aplikasi](#9-untuk-pemilik-upload--update-aplikasi)
+
+---
+
+## 1. Install di HP
+
+### 🤖 Android
+
+1. Buka link aplikasinya di **Chrome**.
+2. Ketuk menu **⋮** di kanan atas → **Instal aplikasi**. Kalau pilihan itu tidak ada, pilih **Tambahkan ke layar utama** → **Instal**.
+3. Ikon **Rp** akan muncul di layar HP dan di laci aplikasi.
+4. Selanjutnya **selalu buka aplikasi dari ikon itu**.
+
+Setelah ter-install, aplikasi tampil layar penuh tanpa bar browser dan tetap bisa dibuka **tanpa internet**.
+
+> Data yang dicatat lewat ikon tersimpan terpisah dari data yang dicatat lewat tab Chrome biasa. Mencatat dari ikon saja supaya datanya tidak terpecah.
+
+**Kalau dapat file APK** (bukan link):
+1. Kirim file `.apk` ke HP lewat WhatsApp, Drive, atau kabel.
+2. Ketuk file itu. Kalau muncul peringatan, pilih **Setelan** → aktifkan **Izinkan dari sumber ini** → kembali → **Instal**.
+3. Kalau Play Protect memberi peringatan, ketuk **Detail lainnya** → **Tetap instal**.
+
+### 🍎 iPhone
+
+1. Buka link aplikasinya di **Safari**. Cara ini tidak bisa lewat Chrome, Instagram, atau browser bawaan WhatsApp.
+   - Kalau link dibuka dari WhatsApp, ketuk ikon **kompas/Safari** di pojok, atau salin link lalu tempel di Safari.
+2. Ketuk tombol **Bagikan** (kotak dengan panah ke atas) di bawah layar.
+3. Gulir ke bawah → **Tambah ke Layar Utama** → pastikan **Buka sebagai Aplikasi Web** aktif → **Tambah**.
+4. Ikon **Rp** akan muncul di layar utama. Selanjutnya **selalu buka aplikasi dari ikon itu**.
+
+Setelah ter-install, aplikasi tampil layar penuh dan tetap bisa dibuka **tanpa internet**.
+
+> Di iPhone, data di aplikasi (ikon) **sepenuhnya terpisah** dari data di tab Safari. Mencatat dari ikon saja.
+
+> Versi iPhone tidak memakai file APK atau App Store. Cukup lewat Safari seperti di atas, gratis.
+
+---
+
+## 2. Pertama kali: atur anggaran
+
+Buka tab **Anggaran** di bagian bawah.
+
+### a. Pilih fase
+Saat pertama kali dibuka, aplikasi menanyakan **gaji bersih per bulan**. Ketuk **Buat anggaran** untuk mendapat saran 50/30/20 otomatis, atau **Isi sendiri** untuk mulai dari nol. Semua angka bisa diubah kapan saja di tab **Anggaran**.
+
+Ada dua kolom rencana: **Rencana sekarang** dan **Rencana nanti**. Isi "Rencana nanti" kalau kamu sudah tahu gajimu akan naik atau berubah. Tombol yang **aktif (berwarna gelap)** menentukan anggaran mana yang dipakai di Catat dan Rekap. Ganti ke **Rencana nanti** kalau gajimu sudah naik.
+
+### b. Isi pemasukan & potongan
+- **Gaji pokok**, **Tunjangan**, **Uang makan & transport**: isi sesuai slip gaji.
+- **Potongan (BPJS, pajak)**: baris ini otomatis **dikurangkan**. Ganti dengan angka dari slip gaji pertamamu.
+
+Kotak ringkasan di atas langsung menghitung:
+- **Penerimaan bersih**: gaji yang benar-benar masuk rekening.
+- **Total alokasi**: jumlah semua pos pengeluaran.
+- **Buffer**: sisa yang belum dialokasikan. Kalau angkanya **merah**, alokasimu melebihi gaji.
+
+### c. Atur pos pengeluaran
+Setiap pos punya **nama**, **kategori**, serta nominal Sekarang & Nanti.
+
+| Kategori | Isinya | Patokan |
+|---|---|---|
+| **Kebutuhan** | Kos, listrik, makan, transport, pulsa, sabun, laundry | maksimal 50% gaji |
+| **Keinginan** | Jajan, nongkrong, hiburan, cicilan HP, gym | maksimal 30% gaji |
+| **Tabungan** | Dana darurat, investasi | minimal 20% gaji |
+
+- **Ubah angka**: ketuk kotaknya, ketik, lalu ketuk di luar kotak. Perubahan langsung tersimpan.
+- **Tambah pos**: ketuk **+ Tambah pos** di bawah daftar, lalu ganti nama "Pos baru".
+- **Hapus pos**: ketuk **×** di kanan pos.
+
+Di bagian paling bawah, **Cek alokasi rencana** menunjukkan apakah rencanamu sudah sesuai patokan 50/30/20 (**✓ Aman** atau **⚠ Cek**).
+
+> **Nama pos = nama kategori saat mencatat.** Kalau pos "Makan" diganti jadi "Makan harian", transaksi lama yang tercatat sebagai "Makan" tidak lagi dihitung ke pos itu. Sebaiknya ganti nama pos di awal bulan saja.
+
+---
+
+## 3. Catat transaksi harian
+
+Buka tab **Catat**.
+
+### Menambah catatan
+1. Ketuk tombol **+ Catat** di kanan bawah. Akan muncul slip isian.
+2. Pilih **Keluar** (pengeluaran) atau **Masuk** (pemasukan) di kiri atas.
+3. Ketik **jumlah**. Titik ribuan muncul sendiri, jadi cukup ketik `25000`.
+4. Pilih **kategori**:
+   - Untuk *Keluar*, kategorinya adalah semua pos anggaranmu ditambah *Lainnya*.
+   - Untuk *Masuk*, kategorinya *Gaji* atau *Pemasukan lain*.
+5. Isi **keterangan** (boleh dikosongkan), misalnya "Makan siang warteg".
+6. Pilih **metode bayar**: Tunai, QRIS, GoPay, Transfer bank, dan seterusnya.
+7. **Tanggal** otomatis terisi hari ini. Ganti kalau mencatat transaksi kemarin.
+8. Ketuk **Simpan**.
+
+### Mengubah atau menghapus
+- **Ketuk transaksinya** di daftar, ubah isinya, lalu ketuk **Simpan**.
+- Untuk menghapus, ketuk **Hapus**, lalu ketuk sekali lagi pada **Yakin hapus?**. Transaksi yang sudah dihapus tidak bisa dikembalikan.
+
+### Membaca layar Catat
+- **Sisa uang bulan ini** (angka besar) = total masuk − total keluar bulan ini. Kalau minus, angkanya berwarna merah.
+- **Penggaris di bawahnya** menunjukkan pengeluaran dibandingkan total anggaran. Tiap strip = 10%. Kalau melewati 100%, penggaris berubah jadi arsiran merah.
+- **Daftar transaksi** dikelompokkan per hari. Tanggal ada di kolom kiri (di balik garis merah), dan **subtotal hari itu** ada di bawah tiap kelompok.
+- **Ganti bulan** dengan tombol **‹ ›** di kiri atas untuk melihat bulan lalu.
+
+> **Tips:** catat setiap kali bayar, saat itu juga. Kalau ditunda sampai malam, biasanya ada yang lupa.
+
+---
+
+## 4. Baca rekap bulanan
+
+Buka tab **Rekap**. Bulan yang ditampilkan mengikuti pilihan ‹ › di atas.
+
+- **Masuk / Keluar / Sisa** adalah ringkasan bulan ini.
+- **Anggaran vs realisasi**: setiap pos tampil dengan penggaris, angka terpakai, dan sisa anggaran.
+  - **Sisa Rp…** (abu-abu): masih aman.
+  - **Lebih Rp…** (merah, arsiran): sudah melebihi anggaran. Kurangi pengeluaran di pos ini, atau ambil dari buffer.
+- **Cek alokasi 50/30/20 (realisasi)** menghitung porsi dari **pemasukan yang tercatat** bulan ini. Kalau belum ada pemasukan yang dicatat, hitungannya memakai penerimaan bersih di Anggaran.
+  - Uang yang belum terpakai dihitung sebagai **Tabungan**.
+  - Pengeluaran berkategori *Lainnya* dihitung sebagai **Keinginan**.
+- **Per metode bayar** menunjukkan berapa yang keluar lewat QRIS, tunai, e-wallet, dan lainnya. Bagian ini berguna untuk melihat dompet mana yang paling boros.
+
+---
+
+## 5. Catat investasi
+
+Buka tab **Investasi**, lalu ketuk **+ Transaksi**.
+
+| Isian | Keterangan |
+|---|---|
+| **Jenis** | *Beli*, *Jual*, *Dividen*, atau *Kupon/bunga* |
+| **Instrumen** | *Saham*, *Reksa dana*, *Emas*, *Lainnya* |
+| **Kode / nama produk** | Contoh: `BBCA`, `SUCORINVEST MONEY MARKET`, `EMAS ANTAM`. **Tulis persis sama setiap kali**, karena transaksi dikelompokkan berdasarkan nama ini. |
+| **Platform** | Sekuritas atau aplikasi yang dipakai (boleh dikosongkan) |
+| **Jumlah** | Saham: dalam **lot** (1 lot = 100 lembar). Reksa dana: unit. Emas: gram. Desimal pakai koma, misalnya `0,5`. |
+| **Nilai transaksi** | Total rupiah yang dibayar atau diterima, termasuk biaya |
+
+**Contoh:**
+- Beli 1 lot BBCA di harga Rp8.800 → Jumlah `1`, Nilai `880.000`.
+- Dapat dividen BBCA Rp25.000 → Jenis *Dividen*, Kode `BBCA`, Nilai `25.000`. Jumlah boleh dikosongkan.
+
+### Melihat untung/rugi
+Di **Aset dimiliki**, isi kotak **Harga sekarang** untuk tiap aset:
+- Saham: harga **per lembar** (contoh `9.100`).
+- Reksa dana: NAB per unit. Emas: harga jual kembali per gram.
+
+Setelah itu, aplikasi menghitung:
+- **Modal** dan **harga rata-rata** (memakai metode rata-rata, seperti di aplikasi sekuritas).
+- **Nilai sekarang** dan **untung/rugi** dalam rupiah dan persen. Biru berarti untung, merah berarti rugi.
+- **Untung/rugi terealisasi**: hasil dari aset yang sudah dijual.
+- **Dividen & kupon**: total yang sudah diterima.
+
+> Harga tidak diperbarui otomatis. Perbarui kotak *Harga sekarang* kapan pun kamu mau mengecek, misalnya seminggu sekali.
+
+---
+
+## 6. Cadangan data & pindah HP
+
+### 🤖 Android
+
+**Data hanya tersimpan di HP ini.** Data akan hilang kalau:
+- aplikasi di-uninstall,
+- **Setelan → Aplikasi → Chrome → Penyimpanan → Hapus data**,
+- HP direset atau ganti HP.
+
+#### Membuat cadangan (lakukan tiap akhir bulan)
+1. Buka tab **Rekap** → gulir ke paling bawah → **Unduh cadangan**.
+2. File `budget-cadangan-TANGGAL.json` akan masuk ke folder **Download**. Bisa dicek lewat aplikasi **File** / **File Saya** → **Download**.
+3. Tekan lama file itu → **Bagikan** → **Drive** untuk menyimpannya di Google Drive. Bisa juga dikirim ke diri sendiri lewat WhatsApp.
+
+Di bawah tombol tertulis **Cadangan terakhir: …** sebagai pengingat kapan terakhir kamu mencadangkan.
+
+#### Memulihkan / pindah ke HP baru
+1. Install aplikasinya di HP baru (lihat bagian 1).
+2. Buka Google Drive → file cadangan → **⋮** → **Download**.
+3. Di aplikasi: **Rekap** → **Pulihkan dari file** → pilih **File** / **Download** → pilih file `.json`-nya.
+4. Ketuk **Ya, pulihkan**.
+
+> Memulihkan akan **mengganti seluruh data** di HP itu dengan isi file cadangan.
+
+#### Ke Excel
+- **Unduh CSV**: file transaksi masuk ke folder Download dan bisa dibuka di Excel, Google Sheets, atau WPS.
+- **Salin CSV**: menyalin data ke clipboard, lalu tinggal tempel di spreadsheet.
+
+### 🍎 iPhone
+
+**Data hanya tersimpan di iPhone ini.** Data akan hilang kalau:
+- ikon aplikasi dihapus dari layar utama,
+- **Pengaturan → Safari → Bersihkan Riwayat dan Data Situs Web**,
+- iPhone direset atau ganti iPhone. Data aplikasi web **tidak ikut** dipindahkan oleh backup iCloud.
+
+> iPhone bisa menghapus data aplikasi web yang **tidak dibuka beberapa minggu**. Kalau aplikasinya dipakai rutin, data aman. Tetap biasakan membuat cadangan.
+
+#### Membuat cadangan (lakukan tiap akhir bulan)
+1. Buka tab **Rekap** → gulir ke paling bawah → **Unduh cadangan**.
+2. Kalau iPhone bertanya, ketuk **Unduh**. Kalau yang muncul tampilan isi file, ketuk **Bagikan** → **Simpan ke File**.
+3. File tersimpan di aplikasi **File** → **Unduhan** (atau folder yang kamu pilih). Pilih **iCloud Drive** atau **Google Drive** supaya tidak ikut hilang.
+
+Di bawah tombol tertulis **Cadangan terakhir: …** sebagai pengingat kapan terakhir kamu mencadangkan.
+
+#### Memulihkan / pindah ke iPhone baru
+1. Install aplikasinya di iPhone baru lewat Safari (lihat bagian 1).
+2. Buka aplikasi lewat ikon → **Rekap** → **Pulihkan dari file** → **Telusuri** → buka **iCloud Drive** / **Unduhan** → pilih file `budget-cadangan-….json`.
+3. Ketuk **Ya, pulihkan**.
+
+> Memulihkan akan **mengganti seluruh data** di iPhone itu dengan isi file cadangan.
+
+#### Ke Excel
+- **Unduh CSV**: simpan lewat **Bagikan → Simpan ke File**, lalu buka dengan Excel, Numbers, atau Google Sheets.
+- **Salin CSV**: menyalin data ke clipboard, lalu tinggal tempel di spreadsheet.
+
+### Pindah dari Android ke iPhone (atau sebaliknya)
+
+File cadangannya sama untuk kedua HP. Unduh cadangan di HP lama → simpan ke Google Drive → di HP baru unduh file itu → **Pulihkan dari file**.
+
+---
+
+## 7. Rutinitas yang disarankan
+
+| Kapan | Yang dilakukan | Waktu |
+|---|---|---|
+| **Setiap bayar** | + Catat: jumlah, kategori, metode | 10 detik |
+| **Hari gajian** | Catat *Masuk → Gaji*. Langsung pindahkan uang dana darurat & investasi, lalu catat sebagai pengeluaran pos *Dana darurat / tabungan* dan *Investasi*. Bayar diri sendiri dulu. | 2 menit |
+| **Tiap Minggu malam** | Buka **Rekap**, cek pos yang mulai merah, lalu rem pengeluaran di pos itu. | 2 menit |
+| **Akhir bulan** | Cek Rekap & 50/30/20 → pindahkan sisa uang ke tabungan → **Unduh cadangan** ke Google Drive. | 5 menit |
+| **Tiap 3 bulan** | Tinjau ulang angka di **Anggaran**, misalnya kalau tarif kos atau listrik naik, atau gaji sudah naik (aktifkan **Rencana nanti**). | 10 menit |
+
+---
+
+## 8. Tanya jawab & kalau ada masalah
+
+### Umum
+
+**Kategori yang saya mau tidak ada.**Tambahkan lewat **Anggaran → + Tambah pos**. Kategori itu otomatis muncul di slip Catat. Kalau tidak mau menganggarkannya, pakai kategori *Lainnya*.
+
+**Pos di Rekap tidak menghitung transaksi lama.**
+Kemungkinan nama pos sudah diganti. Kembalikan nama pos seperti semula, atau ubah kategori transaksi lamanya.
+
+**Apakah aplikasi butuh internet?**
+Tidak. Internet hanya dibutuhkan saat pertama kali membuka aplikasi dan saat ada versi baru.
+
+**Apakah orang lain bisa melihat data saya?**
+Tidak. Data tidak pernah dikirim ke server mana pun dan hanya ada di HP kamu. Satu-satunya salinan lain adalah file cadangan yang kamu simpan sendiri.
+
+**Bisa dipakai di HP dan laptop sekaligus?**
+Bisa dibuka di keduanya, tapi datanya **tidak tersinkron**. Pilih satu perangkat sebagai tempat utama mencatat. Untuk memindahkan data, pakai Unduh cadangan → Pulihkan dari file. Cara ini juga bisa dipakai untuk pindah antara Android dan iPhone.
+
+### 🤖 Android
+
+**Pilihan "Instal aplikasi" tidak muncul.**
+Pastikan link dibuka di **Chrome** (bukan dari dalam WhatsApp atau Instagram) dan alamatnya diawali `https://`. Pilih **Tambahkan ke layar utama** sebagai gantinya.
+
+**Data saya hilang semua!**
+Pastikan kamu membuka aplikasi dari **ikon yang sama** seperti biasanya, bukan dari tab Chrome. Kalau datanya memang terhapus, pulihkan dari file cadangan terakhir (bagian 6).
+
+**Tombol Unduh tidak menghasilkan file.**
+Cek notifikasi unduhan atau folder **Download**. Kalau Chrome meminta izin penyimpanan, izinkan.
+
+**Tampilan aplikasi tidak berubah setelah di-update.**
+Tutup aplikasinya dari daftar aplikasi terbaru, buka lagi saat online, lalu tutup dan buka sekali lagi.
+
+**Keyboard menutupi tombol Simpan.**
+Ketuk area kosong untuk menutup keyboard, atau gulir slip isian ke atas.
+
+### 🍎 iPhone
+
+**Pilihan "Tambah ke Layar Utama" tidak ada.**
+Pastikan link dibuka di **Safari**, bukan di browser bawaan WhatsApp, Instagram, atau Chrome. Kalau masih belum muncul, gulir menu Bagikan sampai paling bawah → **Edit Tindakan** → tambahkan **Tambah ke Layar Utama**.
+
+**Data saya hilang semua!**
+Pastikan kamu membuka aplikasi dari **ikon di layar utama**, bukan dari tab Safari. Kalau datanya memang terhapus (misalnya karena aplikasi lama tidak dibuka), pulihkan dari file cadangan terakhir (bagian 6).
+
+**Setelah Unduh cadangan, yang muncul malah tulisan aneh.**
+Itu isi file cadangannya. Ketuk **Bagikan** → **Simpan ke File**.
+
+**Tampilan aplikasi tidak berubah setelah di-update.**
+Geser ke atas untuk menutup aplikasinya, buka lagi saat online, lalu tutup dan buka sekali lagi.
+
+**Tanggal muncul dengan format bulan/hari.**
+Itu mengikuti pengaturan iPhone. Ubah lewat **Pengaturan → Umum → Bahasa & Wilayah → Wilayah: Indonesia**.
+
+---
+
+## 9. Untuk pemilik: upload & update aplikasi
+
+### Isi folder
+| File | Fungsi |
+|---|---|
+| `index.html` | Aplikasinya (Catat, Rekap, Anggaran, Investasi) |
+| `manifest.json` | Nama, ikon, warna, mode layar penuh |
+| `sw.js` | Service worker, untuk mode offline |
+| `icons/` | Ikon aplikasi |
+
+> `index.html` tidak berisi data pribadi apa pun. Anggaran awalnya kosong dan diisi tiap pengguna di HP masing-masing, jadi aman di-upload ke repository **Public** dan dibagikan.
+
+### Cara A: Netlify Drop (paling cepat, tidak perlu akun GitHub)
+1. Buka **app.netlify.com/drop** dan daftar atau login.
+2. Seret folder berisi file-file di atas ke halaman itu.
+3. Langsung dapat link seperti `https://nama-acak.netlify.app`. Nama link bisa diganti di *Site settings*.
+
+### Cara B: GitHub Pages
+1. Login ke **github.com** → **+** → **New repository** → beri nama `budget` → **Create repository**.
+2. Klik **uploading an existing file**, lalu seret **isi** folder (bukan foldernya) → **Commit changes**.
+3. **Settings** → **Pages** → Branch `main`, `/ (root)` → **Save**.
+4. Tunggu 1–2 menit. Link akan muncul, contohnya `https://namakamu.github.io/budget/`.
+
+### Meng-update aplikasi
+1. Edit `index.html`.
+2. Di `sw.js`, naikkan versinya: `const VERSI = 'budget-v2';` (lalu v3, v4, dan seterusnya).
+3. Upload ulang kedua file itu. Data pengguna **tidak hilang** saat aplikasi di-update.
+
+### Membuat file APK (opsional)
+1. Buka **pwabuilder.com**, tempel link aplikasimu, lalu klik **Start**.
+2. **Package for stores** → **Android** → **Download**.
+3. Pindahkan file APK dari ZIP ke HP, lalu install. Izinkan "install dari sumber tidak dikenal" kalau diminta.
+
+Data di versi APK terpisah dari versi browser. Pindahkan datanya lewat **Unduh cadangan** → **Pulihkan dari file**.
+
+### Kalau mau masuk App Store (iPhone)
+Cara ini tidak wajib. Pengguna iPhone sudah bisa memakai aplikasinya lewat Safari. Untuk masuk App Store, kamu butuh akun Apple Developer (99 USD per tahun), sebuah Mac dengan Xcode, dan aplikasi yang dibungkus dengan PWABuilder (pilihan **iOS**) atau Capacitor. Setelah itu aplikasinya masih harus lolos review Apple.
