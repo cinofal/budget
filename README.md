@@ -129,7 +129,26 @@ Kartu **Tabungan** di Beranda dan Rekap menyatukan dana darurat dan investasi.
 - **Total investasi**: uang di rekening investasi + nilai aset di tab Investasi.
 - **Dana darurat terpakai**: pengeluaran yang diambil dari rekening dana darurat memunculkan notifikasi, peringatan di Beranda, dan tombol **Isi ulang** di kartu Tabungan. Tombol itu membuka slip setoran dengan jumlah yang terpakai; setelah disimpan, pengingatnya hilang.
 
-### h. Pembagian gaji ke rekening (opsional)
+### h. Target tabungan (HP, motor, mobil, rumah, sepeda, liburan)
+Di tab Anggaran → **Target tabungan** → **+ Tambah target**.
+
+1. Pilih jenisnya. Angka bawaan ikut menyesuaikan: HP dan sepeda tunai tanpa kenaikan harga; motor, mobil, dan rumah memakai DP 20% dan kenaikan harga 3,5%/tahun (batas atas sasaran inflasi BI 2026–2027) dengan hasil tabungan 4%/tahun (kira-kira reksa dana pasar uang). Semua bisa diubah.
+2. Isi harga sekarang. Boleh ditulis singkat: 8jt, 250jt, 1,5m, 2 miliar.
+3. Isi target waktu (bulan), atau kosongkan untuk melihat secepatnya.
+4. Pilih dari mana dananya:
+   - **Tanpa potong**: hanya dari sisa anggaran yang belum dialokasikan.
+   - **Ideal**: sisa anggaran + potong semua pos keinginan 50%. Kebutuhan dan dana darurat tidak diganggu.
+   - **Ngebut**: potong semua keinginan + makan 10%.
+   - **Sesuai target**: aplikasi memilih potongan sekecil mungkin supaya tercapai tepat waktu.
+   - Atau atur sendiri per pos (keinginan 25/50/100%, makan maksimal 20%).
+5. Simpan. Potongan langsung mengurangi anggaran pos tersebut, dan dibuat pos baru "Target: …" di kelompok Tabungan.
+
+Progres terhitung dari transaksi kategori "Target: …" dan transfer saat gajian (**Sudah ditransfer semua**). Hapus target untuk mengembalikan potongannya.
+
+### i. Kalau gaji naik
+Ubah angka **Gaji pokok** di tab Anggaran → Pemasukan. Pos lain tidak berubah sendiri, jadi kenaikannya masuk ke **Belum dialokasikan**. Sisa itu otomatis dipakai kalkulator Target tabungan. Kalau kenaikannya baru berlaku bulan depan, siapkan dulu di **Rencana nanti**, lalu ketuk **Pakai** saat gajian.
+
+### j. Pembagian gaji ke rekening (opsional)
 Kalau gajimu dibagi ke beberapa rekening (misalnya BRI untuk kebutuhan, BSI untuk dana darurat, Bank Jago untuk investasi), atur di bagian **Pembagian gaji** paling bawah tab Anggaran.
 
 1. Ketuk **Atur rekening**, tulis nama rekening utama (tempat gaji masuk), rekening dana darurat, dan rekening investasi. Kosongkan yang tidak dipakai.
