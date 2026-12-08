@@ -63,7 +63,9 @@ Setelah ter-install, aplikasi tampil layar penuh dan tetap bisa dibuka **tanpa i
 Buka tab **Anggaran** di bagian bawah.
 
 ### a. Pilih fase
-Saat pertama kali dibuka, aplikasi menanyakan **gaji bersih per bulan**. Ketuk **Buat anggaran** untuk mendapat saran 50/30/20 otomatis, **Isi sendiri** untuk mulai dari nol, atau **Pulihkan** kalau kamu punya file cadangan dari HP lama. Semua angka bisa diubah kapan saja di tab **Anggaran**.
+Saat pertama kali dibuka, aplikasi menampilkan **tutorial singkat 5 layar** (geser atau ketuk **Lanjut**, atau **Lewati**). Tutorialnya bisa dibuka lagi lewat **Rekap → Lihat tutorial lagi**.
+
+Setelah itu, aplikasi menanyakan **gaji bersih per bulan**. Boleh ditulis `7500000`, `7.500.000`, `7,5jt`, atau `100 juta`. Ketuk **Buat anggaran** untuk mendapat saran 50/30/20 otomatis, **Isi sendiri** untuk mulai dari nol, atau **Pulihkan** kalau kamu punya file cadangan dari HP lama. Semua angka bisa diubah kapan saja di tab **Anggaran**.
 
 Ada dua kolom rencana: **Rencana sekarang** dan **Rencana nanti**. Isi "Rencana nanti" kalau kamu sudah tahu gajimu akan naik atau berubah. Ketuk salah satunya untuk melihat dan mengubah isinya. Yang dipakai di Beranda dan Rekap hanya rencana yang **aktif**. Kalau kamu membuka rencana yang belum aktif, akan muncul tombol **Pakai** untuk mengaktifkannya, misalnya saat gajimu sudah naik.
 

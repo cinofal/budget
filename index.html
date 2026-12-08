@@ -84,6 +84,13 @@ h1{font:800 26px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.
 .tx .t{flex:1}.tx .t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tx .t small{font-size:12px;color:var(--mut)}
 .tx .a{font-weight:700}.tx .a.in{color:var(--tb)}
 .quick{display:flex;gap:8px;margin-top:12px}.quick input{border:0;border-radius:16px;min-height:50px;padding:0 16px;background:var(--card)}.quick button{width:50px;height:50px;flex:none;border:0;border-radius:16px;background:var(--ink);color:var(--bg);display:grid;place-items:center}.quick svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tut{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px}.tut::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;padding:4px 16px 0;display:flex;flex-direction:column}
+.ill{background:var(--card);border-radius:20px;padding:18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.slide h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:18px 0 6px;line-height:1.2}.slide p{margin:0;color:var(--mut)}
+.dots{display:flex;gap:6px;justify-content:center;margin:16px 0 12px}.dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s}.dots i.on{width:22px;background:var(--acc)}
+.fake{background:var(--soft);border-radius:14px;padding:12px 14px;font-weight:600;display:flex;align-items:center;gap:10px}.fake .k{margin-left:auto;width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
+.arrow{align-self:center;color:var(--mut);font-size:20px;line-height:1}
 .link{border:0;background:none;color:var(--acc);font-weight:700;padding:12px 0 0;font-size:14px}
 .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0}.steps li{counter-increment:s;position:relative;padding:0 0 16px 44px}.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}.steps b{display:block;margin-bottom:2px}.steps span{color:var(--mut);font-size:14px}
 .bnote{display:flex;gap:12px;align-items:center;background:var(--kns);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:13px}.bnote .btn{min-height:38px;padding:0 14px;font-size:13px;flex:none}.bnote .x{border:0;background:none;color:var(--mut);font-size:20px;width:32px;height:38px;flex:none}
@@ -120,7 +127,7 @@ h1{font:800 26px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.
     <button class="btn w" id="share">Cadangkan ke Drive / WA</button>
     <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn g" id="bak">Unduh file</button><label class="btn g" style="display:grid;place-items:center">Pulihkan<input type="file" id="restore" accept=".json,application/json" class="hide"></label></div>
     <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn g" id="csvDl">Unduh CSV</button><button class="btn g" id="csv">Salin CSV</button></div>
-    <button class="link" id="howMove">Cara pindah ke HP baru →</button>
+    <button class="link" id="howMove">Cara pindah ke HP baru →</button><br><button class="link" id="replayTut" style="padding-top:6px">Lihat tutorial lagi →</button>
     <div class="sm mut" id="csvMsg" style="margin-top:10px"></div><div class="sm mut" id="lastBak"></div>
   </div>
   <div class="sh"><b>Atur ulang</b></div>
@@ -208,6 +215,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>(n<0?'−':'')+'Rp'+Math.round(Math.abs(n)).toLocaleString('id-ID');
 const num=s=>Number(String(s).replace(/[^\d]/g,''))||0;
+const parseAmt=s=>{s=String(s||'').toLowerCase();const m=s.match(/(\d+(?:[.,]\d+)*)\s*(rb|ribu|k|jt|juta|m|miliar)?\b/);if(!m)return 0;const u=m[2]||'';let n=u?Number(m[1].replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.')):Number(m[1].replace(/[.,]/g,''));return Math.round(n*(/^(rb|ribu|k)$/.test(u)?1e3:/^(jt|juta)$/.test(u)?1e6:/^(m|miliar)$/.test(u)?1e9:1))||0};
 const dec=s=>Number(String(s).replace(/\./g,'').replace(',','.'))||0;
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -392,21 +400,49 @@ function openMore(i){
   let armed=false;$('#mDel').onclick=e=>{if(!armed){armed=true;e.target.textContent='Yakin hapus?';return}const nb=clone(B());nb.pos.splice(i,1);saveBudget(nb);close()};
   $('#mOk').onclick=close;open();
 }
+const TK='budget-bulanan-tutorial';
+function openTutorial(then){
+  const pl=`<span class="plus" style="margin:0;width:48px;height:48px;border-radius:16px;box-shadow:none"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>`;
+  const S5=[
+   ['Catat secepat kirim chat','Tulis di kolom <b>Ketik cepat</b> di Beranda, misalnya “makan siang 25rb qris”. Jumlah, kategori, dan metode bayar terisi otomatis. Kamu tinggal cek lalu Simpan.',
+    `<div class="fake">makan siang 25rb qris<span class="k">→</span></div><div class="arrow">↓</div><div class="tx" style="background:var(--soft);border-radius:14px;padding:10px 12px;border:0">${ico('Makan','Kebutuhan')}<span class="t"><b>Makan siang</b><small>Makan · QRIS</small></span><span class="a num">−Rp25.000</span></div><div class="sm mut" style="text-align:center">Kenal: rb, jt, qris, gopay, ovo, dana, tunai, bca…</div>`],
+   ['Atau pakai tombol +','Tombol biru di tengah bawah membuka slip catat: ketik jumlah di keypad, ketuk ikon kategori, pilih tanggal dan metode bayar.',
+    `<div class="row" style="justify-content:center;gap:14px">${pl}<span class="mut">→</span><b style="font-size:30px;letter-spacing:-.03em">Rp25.000</b></div><div class="row" style="justify-content:center;gap:8px;margin-top:6px">${['Kos','Listrik','Makan','Transport','Hiburan'].map(n=>ico(n,grpOf(n)==='Keinginan'&&n!=='Hiburan'?'Kebutuhan':(n==='Hiburan'?'Keinginan':'Kebutuhan'))).join('')}</div><div class="sm mut" style="text-align:center">Pemasukan (gaji) juga lewat sini, pilih tab Pemasukan.</div>`],
+   ['Tahu berapa yang aman dipakai','Beranda menghitung sisa anggaran bulan ini dan berapa yang <b>aman dipakai per hari</b> sampai akhir bulan. Bar berubah merah kalau sudah lewat batas.',
+    `<div class="mut sm">Sisa anggaran bulan ini</div><b style="font-size:32px;letter-spacing:-.03em;line-height:1.05">Rp3.705.000</b><div class="daily" style="margin:0;align-self:flex-start">Aman dipakai <b>Rp104.375</b>/hari</div>${[['Kebutuhan',.45],['Keinginan',.2],['Tabungan',.0]].map(([k,f])=>`<div><div class="row sm" style="margin-bottom:4px"><span class="dot" style="background:${GCOL[k]}"></span>${k}</div><div class="meter"><i style="width:${f*100}%;background:${GCOL[k]}"></i></div></div>`).join('')}`],
+   ['Cek porsi 50/30/20','Di <b>Rekap</b> terlihat porsi gajimu untuk kebutuhan, keinginan, dan tabungan, plus kategori yang <b>cepat habis</b>. Anggaran bisa diubah kapan saja di tab Anggaran.',
+    `<div class="alloc" style="margin:0"><i style="width:48%;background:var(--kb)"></i><i style="width:18%;background:var(--kn)"></i><i style="width:34%;background:var(--tb)"></i></div><div class="leg">${[['Kebutuhan','48%','maks 50%',1],['Keinginan','18%','maks 30%',1],['Tabungan + sisa','34%','min 20%',1]].map(([k,v,t])=>`<div class="row"><span class="dot" style="background:${GCOL[k.split(' ')[0]]}"></span><span>${k}</span><span class="sp"></span><b>${v}</b><span class="pill ok">${t}</span></div>`).join('')}</div>`],
+   ['Datamu hanya di HP ini','Tidak ada akun dan tidak dikirim ke server mana pun. Karena itu, <b>cadangkan seminggu sekali</b> ke Google Drive atau WA. Aplikasi akan mengingatkanmu.',
+    `<div style="align-self:center">${ico('Dana darurat','Tabungan').replace('class="ic','style="width:64px;height:64px;border-radius:20px" class="ic')}</div><div class="btn w" style="display:grid;place-items:center">Cadangkan ke Drive / WA</div><div class="sm mut" style="text-align:center">Ada di Rekap → Data & cadangan. Pindah HP? Pakai Pulihkan.</div>`]];
+  locked=true;
+  sh.innerHTML=`<div class="tut" id="tut">${S5.map(([t,p,ill])=>`<div class="slide"><div class="ill">${ill}</div><h2>${t}</h2><p>${p}</p></div>`).join('')}</div>
+  <div class="dots" id="tdots">${S5.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+  <div class="row"><button class="btn g" id="tSkip">Lewati</button><button class="btn sp" id="tNext">Lanjut</button></div>`;
+  const tut=$('#tut'),N=S5.length;let idx=0;
+  const finish=()=>{try{localStorage.setItem(TK,'1')}catch(e){}locked=false;if(then)then();else close()};
+  const upd=()=>{idx=Math.round(tut.scrollLeft/tut.clientWidth);document.querySelectorAll('#tdots i').forEach((d,i)=>d.classList.toggle('on',i===idx));$('#tNext').textContent=idx===N-1?(then?'Mulai atur anggaran':'Selesai'):'Lanjut';$('#tSkip').classList.toggle('hide',idx===N-1)};
+  tut.addEventListener('scroll',()=>requestAnimationFrame(upd));
+  $('#tNext').onclick=()=>{if(idx>=N-1)finish();else tut.scrollTo({left:(idx+1)*tut.clientWidth,behavior:'smooth'})};
+  $('#tSkip').onclick=finish;
+  sh.onkeydown=e=>{if(e.key==='ArrowRight')$('#tNext').click();if(e.key==='ArrowLeft')tut.scrollTo({left:Math.max(0,idx-1)*tut.clientWidth,behavior:'smooth'})};
+  open();upd();
+}
 function openWelcome(){
   locked=!S.budget;
   sh.innerHTML=`<b style="font-size:24px;font-weight:800;letter-spacing:-.02em">Selamat datang 👋</b>
   <p class="mut" style="margin:6px 0 0">Berapa gaji bersih yang kamu terima tiap bulan? Aplikasi menyusun saran anggaran yang nanti bisa kamu ubah.</p>
-  <input id="wG" class="num" inputmode="numeric" placeholder="Rp 0" style="margin-top:16px;font-size:26px;font-weight:800;min-height:60px;text-align:center">
+  <input id="wG" class="num" inputmode="text" autocomplete="off" placeholder="mis. 7500000 atau 7,5jt" style="margin-top:16px;font-size:22px;font-weight:800;min-height:60px;text-align:center">
+  <div class="sm mut" id="wPrev" style="text-align:center;margin-top:6px;min-height:18px"></div>
   <div class="card" style="margin-top:12px;padding:14px"><div class="alloc" style="margin:0 0 10px"><i style="width:50%;background:var(--kb)"></i><i style="width:15%;background:var(--kn)"></i><i style="width:20%;background:var(--tb)"></i></div>
   <div class="sm mut">Kebutuhan 50% · Keinginan 15% · Tabungan & investasi 20% · sisanya 15% jadi cadangan.</div></div>
   <button class="btn w" id="wGo" style="margin-top:14px">Buat anggaran</button>
   <div class="row" style="margin-top:8px"><button class="btn g sp" id="wSelf">Isi sendiri</button><label class="btn g sp" style="display:grid;place-items:center">Pulihkan<input type="file" id="wRes" accept=".json,application/json" class="hide"></label></div>
   <div id="wErr" class="sm" style="color:var(--red);margin-top:8px;text-align:center"></div>
   <p class="sm mut" style="text-align:center;margin:10px 0 0">Data hanya tersimpan di HP ini. <button class="link" id="wHow" style="padding:0;font-size:13px">Pindah dari HP lama?</button></p>`;
-  fmtIn($('#wG'));
+  $('#wG').addEventListener('input',()=>{const n=parseAmt($('#wG').value);$('#wPrev').textContent=n?'= '+rp(n)+' per bulan':''});
   const done=nb=>{locked=false;saveBudget(nb);close()};
   $('#wSelf').onclick=()=>{done(clone(DEF));location.hash='#anggaran'};
-  $('#wGo').onclick=()=>{const g=num($('#wG').value);if(!g){$('#wErr').textContent='Isi gaji bersihnya dulu, atau pilih Isi sendiri.';return}
+  $('#wGo').onclick=()=>{const g=parseAmt($('#wG').value);if(!g){$('#wErr').textContent='Isi gaji bersihnya dulu (angka, mis. 7500000 atau 7,5jt), atau pilih Isi sendiri.';return}
     const nb=clone(DEF);nb.inc[0].pg2=nb.inc[0].pg3=g;nb.pos.forEach(r=>{r.pg2=r.pg3=Math.round(g*r.s/10000)*10000});done(nb)};
   $('#wRes').onchange=e=>{locked=false;doRestore(e)};
   $('#wHow').onclick=()=>openMoveGuide(true);
@@ -480,6 +516,7 @@ function openMoveGuide(fromWelcome){
   open();
 }
 $('#howMove').onclick=()=>openMoveGuide(false);
+$('#replayTut').onclick=()=>openTutorial(null);
 $('#rstB').onclick=()=>{sh.innerHTML=`<b style="font-size:20px;font-weight:800">Atur ulang anggaran?</b><p class="mut">Semua pos dan angka anggaran (rencana sekarang & nanti) dikosongkan. Transaksi dan investasi <b>tidak</b> dihapus.</p><div class="row"><button class="btn g sp" id="xNo">Batal</button><button class="btn sp" id="xYes">Atur ulang</button></div>`;
   $('#xNo').onclick=close;$('#xYes').onclick=()=>{S.budget=null;saveLocal();render();close();location.hash='#catat';openWelcome()};open()};
 $('#rstAll').onclick=()=>{const n=Object.keys(S.tx).length+Object.keys(S.inv).length;
@@ -507,7 +544,7 @@ function route(){const v=(location.hash||'#catat').slice(1);S.view=['catat','rek
   $('#topbar').style.visibility=S.view==='anggaran'||S.view==='investasi'?'hidden':'visible';
   if(S.view==='anggaran'){S.plan=B().phase;renderAnggaran()}window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();render();
-if(!S.budget&&!Object.keys(S.tx).length)openWelcome();
+if(!S.budget&&!Object.keys(S.tx).length){let seen=false;try{seen=!!localStorage.getItem(TK)}catch(e){}seen?openWelcome():openTutorial(openWelcome)}
 }
 </script>
 </body>
