@@ -60,7 +60,11 @@ Setelah ter-install, aplikasi tampil layar penuh dan tetap bisa dibuka **tanpa i
 
 ## 2. Pertama kali: atur anggaran
 
-Buka tab **Anggaran** di bagian bawah.
+Saat pertama dibuka, ada layar sambutan dua langkah:
+1. **Gaji bersih**: ketik gajimu (mis. 7,5jt) → **Lanjut**. Aplikasi menyusun saran anggaran 50/30/20. Pilih **Isi sendiri** kalau mau mengisi semua pos sendiri.
+2. **Uangmu sekarang di mana?** (opsional): tulis nama rekening utama (tempat gaji masuk), rekening dana darurat, dan rekening investasi, beserta saldonya sekarang dari aplikasi bank. Ketuk **Lewati** kalau mau diisi nanti.
+
+Setelah itu, anggaran bisa diubah kapan saja di tab **Anggaran** di bagian bawah.
 
 ### a. Pilih fase
 Saat pertama kali dibuka, aplikasi menampilkan **tutorial singkat 5 layar** (geser atau ketuk **Lanjut**, atau **Lewati**). Tutorialnya bisa dibuka lagi lewat **Rekap → Lihat tutorial lagi**.
@@ -93,6 +97,25 @@ Pos dikelompokkan per kategori (Kebutuhan, Keinginan, Tabungan). Di samping tiap
 - **Pindah kelompok / hapus pos**: ketuk **⋯** di kanan pos.
 
 Di bagian paling bawah, **Cek alokasi rencana** menunjukkan apakah rencanamu sudah sesuai patokan 50/30/20 (**✓ Aman** atau **⚠ Cek**).
+
+### d. Pembagian gaji ke rekening (opsional)
+Kalau gajimu dibagi ke beberapa rekening (misalnya BRI untuk kebutuhan, BSI untuk dana darurat, Bank Jago untuk investasi), atur di bagian **Pembagian gaji** paling bawah tab Anggaran.
+
+1. Ketuk **Atur rekening**, tulis nama rekening utama (tempat gaji masuk), rekening dana darurat, dan rekening investasi. Kosongkan yang tidak dipakai.
+2. Pos "Dana darurat" dan "Investasi" otomatis diarahkan ke rekeningnya; pos lain ikut rekening utama.
+3. Aplikasi menampilkan total per rekening dan daftar **Saat gajian**: berapa yang harus ditransfer ke tiap rekening. Ketuk **Salin daftar transfer** untuk menempelnya di catatan atau WA.
+
+- **Pindahkan pos ke rekening lain**: ketuk **⋯** di kanan pos → pilih rekening, atau ketuk **⋯** di kanan rekening → ketuk pos-posnya.
+- **Ganti rekening penerima gaji / sisa**: ketuk **⋯** di kanan rekening → **Peran**. Sisa yang belum dialokasikan ikut rekening utama, kecuali kamu pindahkan.
+- **Tambah / hapus rekening**: **+ Tambah rekening**, atau **⋯** → Hapus rekening.
+
+**Saldo rekening (sinkron manual dengan bank)**
+1. Buka aplikasi bank, lihat saldonya. Di Beranda → **Saldo rekening**, ketuk rekeningnya → ketik saldo → **Samakan**.
+2. Sejak itu saldo berjalan sendiri: pengeluaran/pemasukan yang dicatat dengan pilihan **Dari rekening / Masuk ke rekening** mengurangi atau menambah saldonya. Ketik cepat juga kenal nama rekening, mis. "makan 25rb bri".
+3. Saat gajian: catat gaji (Pemasukan → masuk ke rekening utama), transfer di aplikasi bank, lalu ketuk **Sudah ditransfer semua** di tab Anggaran. Saldo pindah otomatis antar rekening (bisa dibatalkan).
+4. Kalau angkanya beda dengan aplikasi bank (ada biaya admin, bunga, transaksi lupa dicatat), samakan lagi kapan saja. Transaksi sebelum waktu disamakan tidak dihitung ulang.
+
+> Aplikasi tidak tersambung langsung ke bank, jadi saldo diisi manual. Ini sengaja: data tetap hanya di HP kamu.
 
 > **Nama pos = nama kategori saat mencatat.** Kalau pos "Makan" diganti jadi "Makan harian", transaksi lama yang tercatat sebagai "Makan" tidak lagi dihitung ke pos itu. Sebaiknya ganti nama pos di awal bulan saja.
 
