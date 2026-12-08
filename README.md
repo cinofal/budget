@@ -109,7 +109,17 @@ Isi **Gajian tiap tanggal** di kartu ringkasan paling atas tab Anggaran (atau di
 
 Kosongkan isian tanggal gajian kalau ingin periode ikut bulan kalender (tanggal 1 sampai akhir bulan).
 
-### e. Pembagian gaji ke rekening (opsional)
+### e. Peringatan anggaran
+Aplikasi memperingatkan kalau pengeluaran mendekati atau melewati anggaran. Batasnya diatur di kartu ringkasan tab Anggaran: **Peringatan saat terpakai** (bawaan 90%). Contoh: anggaran makan Rp1.700.000 dengan batas 90% → peringatan mulai Rp1.530.000.
+
+- **Setelah menyimpan transaksi** muncul notifikasi kecil, mis. "Makan sudah 94% (Rp1.600.000 dari Rp1.700.000). Sisa Rp100.000 sampai gajian."
+- **Di Beranda** ada daftar **Peringatan**: pos yang hampir habis atau lewat, kelompok Kebutuhan/Keinginan, pengeluaran tanpa anggaran, saldo rekening yang minus, dan belanja hari ini yang melebihi jatah aman per hari.
+
+### f. Biaya admin bank
+- **Admin bulanan**: isi saat membuat atau menambah rekening (layar sambutan, **Atur rekening**, **+ Tambah rekening**), atau lewat **⋯** di rekening → **Biaya admin bulanan** (jumlah + tanggal potong; kosong = akhir bulan). Aplikasi mencatatnya otomatis tiap bulan sebagai pengeluaran "Biaya admin bank" dari rekening itu, dan pos "Biaya admin bank" ditambahkan ke Kebutuhan. Kalau satu catatan otomatis dihapus, tidak dibuat ulang.
+- **Admin transfer**: saat memilih **Transfer bank**, pilih biaya adminnya (Rp2.500 BI-FAST, Rp6.500 online, atau isi sendiri). Biaya itu dicatat sebagai transaksi terpisah dan mengurangi saldo rekening yang sama.
+
+### g. Pembagian gaji ke rekening (opsional)
 Kalau gajimu dibagi ke beberapa rekening (misalnya BRI untuk kebutuhan, BSI untuk dana darurat, Bank Jago untuk investasi), atur di bagian **Pembagian gaji** paling bawah tab Anggaran.
 
 1. Ketuk **Atur rekening**, tulis nama rekening utama (tempat gaji masuk), rekening dana darurat, dan rekening investasi. Kosongkan yang tidak dipakai.
