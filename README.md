@@ -17,6 +17,7 @@ Aplikasinya sama persis di Android dan iPhone. Bagian yang caranya berbeda ditan
 4. [Baca rekap bulanan](#4-baca-rekap-bulanan)
 5. [Catat investasi](#5-catat-investasi)
 6. [Cadangan data & pindah HP](#6-cadangan-data--pindah-hp)
+   - [Atur ulang (reset)](#atur-ulang-reset)
 7. [Rutinitas yang disarankan](#7-rutinitas-yang-disarankan)
 8. [Tanya jawab & kalau ada masalah](#8-tanya-jawab--kalau-ada-masalah)
 9. [Untuk pemilik: upload & update aplikasi](#9-untuk-pemilik-upload--update-aplikasi)
@@ -183,6 +184,15 @@ Setelah itu, aplikasi menghitung:
 
 ## 6. Cadangan data & pindah HP
 
+### Cara termudah: Cadangkan ke Drive / WA
+1. Buka **Rekap** → **Cadangkan ke Drive / WA**.
+2. Menu **Bagikan** HP akan muncul. Pilih **Drive** (atau WhatsApp ke chat dirimu sendiri, atau email).
+3. Selesai. File `budget-cadangan-TANGGAL.json` tersimpan di sana.
+
+Kalau sudah 7 hari belum mencadangkan, di **Beranda** akan muncul pengingat dengan tombol **Cadangkan**. Ketuk **×** untuk menundanya sampai besok.
+
+Kalau menu Bagikan tidak muncul, file otomatis diunduh ke HP. Ikuti cara manual di bawah sesuai HP-mu.
+
 ### 🤖 Android
 
 **Data hanya tersimpan di HP ini.** Data akan hilang kalau:
@@ -191,7 +201,7 @@ Setelah itu, aplikasi menghitung:
 - HP direset atau ganti HP.
 
 #### Membuat cadangan (lakukan tiap akhir bulan)
-1. Buka tab **Rekap** → gulir ke paling bawah → **Unduh cadangan**.
+1. Buka tab **Rekap** → gulir ke paling bawah → **Unduh file**.
 2. File `budget-cadangan-TANGGAL.json` akan masuk ke folder **Download**. Bisa dicek lewat aplikasi **File** / **File Saya** → **Download**.
 3. Tekan lama file itu → **Bagikan** → **Drive** untuk menyimpannya di Google Drive. Bisa juga dikirim ke diri sendiri lewat WhatsApp.
 
@@ -219,7 +229,7 @@ Di bawah tombol tertulis **Cadangan terakhir: …** sebagai pengingat kapan tera
 > iPhone bisa menghapus data aplikasi web yang **tidak dibuka beberapa minggu**. Kalau aplikasinya dipakai rutin, data aman. Tetap biasakan membuat cadangan.
 
 #### Membuat cadangan (lakukan tiap akhir bulan)
-1. Buka tab **Rekap** → gulir ke paling bawah → **Unduh cadangan**.
+1. Buka tab **Rekap** → gulir ke paling bawah → **Unduh file**.
 2. Kalau iPhone bertanya, ketuk **Unduh**. Kalau yang muncul tampilan isi file, ketuk **Bagikan** → **Simpan ke File**.
 3. File tersimpan di aplikasi **File** → **Unduhan** (atau folder yang kamu pilih). Pilih **iCloud Drive** atau **Google Drive** supaya tidak ikut hilang.
 
@@ -242,6 +252,17 @@ File cadangannya sama untuk kedua HP. Unduh cadangan di HP lama → simpan ke Go
 
 ---
 
+## Atur ulang (reset)
+
+Buka **Rekap** → gulir ke paling bawah → **Atur ulang**.
+
+- **Atur ulang anggaran**: semua pos dan angka anggaran dikosongkan, lalu layar sambutan muncul lagi supaya kamu bisa mulai dari awal. **Transaksi dan investasi tetap aman.** Pakai ini kalau anggaranmu berantakan dan mau disusun ulang.
+- **Hapus semua data**: anggaran, transaksi, dan investasi dihapus dari HP ini, dan aplikasi kembali seperti baru di-install. Sebelum menghapus, aplikasi menawarkan **Cadangkan dulu**. Ketuk **Hapus semua** dua kali untuk memastikan.
+
+> Kalau hanya salah mengisi satu-dua angka anggaran, tidak perlu reset. Ubah saja angkanya di tab **Anggaran**.
+
+---
+
 ## 7. Rutinitas yang disarankan
 
 | Kapan | Yang dilakukan | Waktu |
@@ -249,7 +270,8 @@ File cadangannya sama untuk kedua HP. Unduh cadangan di HP lama → simpan ke Go
 | **Setiap bayar** | Ketik cepat (`makan 25rb qris`) atau tombol **+** | 5 detik |
 | **Hari gajian** | Ketik cepat `gaji …` (atau **+** → Pemasukan → Gaji). Langsung pindahkan uang dana darurat & investasi, lalu catat sebagai pengeluaran pos *Dana darurat / tabungan* dan *Investasi*. Bayar diri sendiri dulu. | 2 menit |
 | **Tiap Minggu malam** | Buka **Rekap**, cek pos yang mulai merah, lalu rem pengeluaran di pos itu. | 2 menit |
-| **Akhir bulan** | Cek Rekap & 50/30/20 → pindahkan sisa uang ke tabungan → **Unduh cadangan** ke Google Drive. | 5 menit |
+| **Tiap minggu** | **Rekap → Cadangkan ke Drive / WA**, atau saat pengingat muncul di Beranda | 30 detik |
+| **Akhir bulan** | Cek Rekap & 50/30/20 → pindahkan sisa uang ke tabungan. | 5 menit |
 | **Tiap 3 bulan** | Tinjau ulang angka di **Anggaran**, misalnya kalau tarif kos atau listrik naik, atau gaji sudah naik (aktifkan **Rencana nanti**). | 10 menit |
 
 ---
@@ -342,7 +364,7 @@ Itu mengikuti pengaturan iPhone. Ubah lewat **Pengaturan → Umum → Bahasa & W
 2. **Package for stores** → **Android** → **Download**.
 3. Pindahkan file APK dari ZIP ke HP, lalu install. Izinkan "install dari sumber tidak dikenal" kalau diminta.
 
-Data di versi APK terpisah dari versi browser. Pindahkan datanya lewat **Unduh cadangan** → **Pulihkan dari file**.
+Data di versi APK terpisah dari versi browser. Pindahkan datanya lewat **Unduh file** → **Pulihkan dari file**.
 
 ### Kalau mau masuk App Store (iPhone)
 Cara ini tidak wajib. Pengguna iPhone sudah bisa memakai aplikasinya lewat Safari. Untuk masuk App Store, kamu butuh akun Apple Developer (99 USD per tahun), sebuah Mac dengan Xcode, dan aplikasi yang dibungkus dengan PWABuilder (pilihan **iOS**) atau Capacitor. Setelah itu aplikasinya masih harus lolos review Apple.

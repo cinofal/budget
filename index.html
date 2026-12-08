@@ -84,10 +84,14 @@ h1{font:800 26px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.
 .tx .t{flex:1}.tx .t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tx .t small{font-size:12px;color:var(--mut)}
 .tx .a{font-weight:700}.tx .a.in{color:var(--tb)}
 .quick{display:flex;gap:8px;margin-top:12px}.quick input{border:0;border-radius:16px;min-height:50px;padding:0 16px;background:var(--card)}.quick button{width:50px;height:50px;flex:none;border:0;border-radius:16px;background:var(--ink);color:var(--bg);display:grid;place-items:center}.quick svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.link{border:0;background:none;color:var(--acc);font-weight:700;padding:12px 0 0;font-size:14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0}.steps li{counter-increment:s;position:relative;padding:0 0 16px 44px}.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}.steps b{display:block;margin-bottom:2px}.steps span{color:var(--mut);font-size:14px}
+.bnote{display:flex;gap:12px;align-items:center;background:var(--kns);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:13px}.bnote .btn{min-height:38px;padding:0 14px;font-size:13px;flex:none}.bnote .x{border:0;background:none;color:var(--mut);font-size:20px;width:32px;height:38px;flex:none}
 .empty{text-align:center;padding:30px 20px;color:var(--mut)}.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 </style>
 <section id="v-catat">
   <div class="card hero" id="hero"></div>
+  <div id="bakNote"></div>
   <form class="quick" id="quick" autocomplete="off"><input id="qIn" placeholder="Ketik cepat: makan siang 25rb qris" aria-label="Ketik cepat transaksi" enterkeyhint="done"><button aria-label="Catat"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
   <div class="trio" id="trio"></div>
   <div class="sh"><b>Transaksi</b><span id="txCount"></span></div>
@@ -112,10 +116,18 @@ h1{font:800 26px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.
   <div class="list" id="rPay"></div>
   <div class="sh"><b>Data & cadangan</b></div>
   <div class="card data">
-    <p class="sm mut" style="margin:0 0 12px">Data hanya tersimpan di HP ini. Unduh cadangan tiap akhir bulan dan simpan di Google Drive.</p>
-    <div class="row" style="flex-wrap:wrap"><button class="btn" id="bak">Unduh cadangan</button><label class="btn g" style="display:grid;place-items:center">Pulihkan<input type="file" id="restore" accept=".json,application/json" class="hide"></label></div>
+    <p class="sm mut" style="margin:0 0 12px">Data hanya tersimpan di HP ini. Cadangkan seminggu sekali supaya aman kalau data Chrome terhapus atau ganti HP.</p>
+    <button class="btn w" id="share">Cadangkan ke Drive / WA</button>
+    <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn g" id="bak">Unduh file</button><label class="btn g" style="display:grid;place-items:center">Pulihkan<input type="file" id="restore" accept=".json,application/json" class="hide"></label></div>
     <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn g" id="csvDl">Unduh CSV</button><button class="btn g" id="csv">Salin CSV</button></div>
+    <button class="link" id="howMove">Cara pindah ke HP baru →</button>
     <div class="sm mut" id="csvMsg" style="margin-top:10px"></div><div class="sm mut" id="lastBak"></div>
+  </div>
+  <div class="sh"><b>Atur ulang</b></div>
+  <div class="card">
+    <div class="row"><div class="sp"><b>Atur ulang anggaran</b><div class="sm mut">Anggaran dikosongkan dan layar sambutan muncul lagi. Transaksi tetap aman.</div></div><button class="btn g" id="rstB" style="flex:none">Atur ulang</button></div>
+    <div style="height:1px;background:var(--line);margin:14px 0"></div>
+    <div class="row"><div class="sp"><b style="color:var(--red)">Hapus semua data</b><div class="sm mut">Anggaran, transaksi, dan investasi dihapus dari HP ini.</div></div><button class="btn r" id="rstAll" style="flex:none">Hapus</button></div>
   </div>
 </section>
 
@@ -251,7 +263,7 @@ const dayLabel=d=>{const t=today(),y=new Date();y.setDate(y.getDate()-1);return 
 function render(){
   $('#mLbl').textContent=mLabel(S.month);
   const list=monthTx(S.month),T=totals(list),p=B().phase,P=plan(p),G=spentByGroup(list);
-  renderHome(list,T,P,G);renderRekap(list,T,P,G);
+  renderHome(list,T,P,G);renderRekap(list,T,P,G);if(window.__bn)window.__bn();
   if(!($('#v-anggaran').contains(document.activeElement)&&document.activeElement.tagName==='INPUT'))renderAnggaran();
   renderInv();
 }
@@ -390,13 +402,14 @@ function openWelcome(){
   <button class="btn w" id="wGo" style="margin-top:14px">Buat anggaran</button>
   <div class="row" style="margin-top:8px"><button class="btn g sp" id="wSelf">Isi sendiri</button><label class="btn g sp" style="display:grid;place-items:center">Pulihkan<input type="file" id="wRes" accept=".json,application/json" class="hide"></label></div>
   <div id="wErr" class="sm" style="color:var(--red);margin-top:8px;text-align:center"></div>
-  <p class="sm mut" style="text-align:center;margin:10px 0 0">Data hanya tersimpan di HP ini.</p>`;
+  <p class="sm mut" style="text-align:center;margin:10px 0 0">Data hanya tersimpan di HP ini. <button class="link" id="wHow" style="padding:0;font-size:13px">Pindah dari HP lama?</button></p>`;
   fmtIn($('#wG'));
   const done=nb=>{locked=false;saveBudget(nb);close()};
   $('#wSelf').onclick=()=>{done(clone(DEF));location.hash='#anggaran'};
   $('#wGo').onclick=()=>{const g=num($('#wG').value);if(!g){$('#wErr').textContent='Isi gaji bersihnya dulu, atau pilih Isi sendiri.';return}
     const nb=clone(DEF);nb.inc[0].pg2=nb.inc[0].pg3=g;nb.pos.forEach(r=>{r.pg2=r.pg3=Math.round(g*r.s/10000)*10000});done(nb)};
   $('#wRes').onchange=e=>{locked=false;doRestore(e)};
+  $('#wHow').onclick=()=>openMoveGuide(true);
   open();
 }
 
@@ -434,8 +447,49 @@ $('#quick').addEventListener('submit',e=>{e.preventDefault();const v=$('#qIn').v
 /* cadangan */
 const dl=(name,text,type)=>{const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
 const csvText=()=>[['Tanggal','Jenis','Kategori','Keterangan','Jumlah','Metode bayar']].concat(Object.values(S.tx).sort((a,b)=>a.d.localeCompare(b.d)).map(t=>[t.d,t.t==='in'?'Masuk':'Keluar',t.cat,t.note,t.amt,t.pay])).map(r=>r.map(v=>{v=String(v??'');return /[",;\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\n');
+const DK='budget-bulanan-bakdismiss';
+const lastBakDays=()=>{let t='';try{t=localStorage.getItem(BK)||''}catch(e){}return t?Math.floor((Date.now()-new Date(t))/864e5):null};
+function markBak(){try{localStorage.setItem(BK,new Date().toISOString())}catch(e){}showLast();renderBakNote()}
+function renderBakNote(){
+  const n=Object.keys(S.tx).length+Object.keys(S.inv).length,d=lastBakDays();let dis=0;try{dis=+localStorage.getItem(DK)||0}catch(e){}
+  const need=n>=5&&(d===null||d>=7)&&Date.now()-dis>864e5;
+  $('#bakNote').innerHTML=need?`<div class="bnote"><span class="sp">${d===null?'Datamu belum pernah dicadangkan.':`Terakhir dicadangkan ${d} hari lalu.`} Simpan ke Drive supaya aman.</span><button class="btn" id="bnGo">Cadangkan</button><button class="x" id="bnX" aria-label="Nanti saja">×</button></div>`:'';
+  if(need){$('#bnGo').onclick=shareBackup;$('#bnX').onclick=()=>{try{localStorage.setItem(DK,Date.now())}catch(e){}renderBakNote()}}
+}
+async function shareBackup(){
+  const name=`budget-cadangan-${today()}.json`,txt=JSON.stringify(snapshot(),null,1);
+  try{const file=new File([txt],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Cadangan Budget Bulanan'});markBak();$('#csvMsg').textContent='Cadangan dikirim. Pastikan tersimpan di Drive.';return}
+  }catch(e){if(e&&e.name==='AbortError')return}
+  dl(name,txt,'application/json');markBak();$('#csvMsg').textContent='HP ini tidak mendukung Bagikan, jadi file diunduh ke folder Download. Simpan ke Drive dari sana.';
+}
+$('#share').onclick=shareBackup;
+function openMoveGuide(fromWelcome){
+  sh.innerHTML=`<b style="font-size:22px;font-weight:800;letter-spacing:-.02em">Pindah ke HP baru</b>
+  <p class="mut sm" style="margin:6px 0 0">Login Chrome saja tidak memindahkan data aplikasi ini. Pindahkan lewat file cadangan:</p>
+  <ol class="steps">
+   <li><b>Di HP lama: cadangkan</b><span>Rekap → <b style="display:inline">Cadangkan ke Drive / WA</b> → pilih Google Drive (atau kirim ke WA dirimu sendiri).</span></li>
+   <li><b>Di HP baru: unduh file cadangan</b><span>Buka Google Drive → file <b style="display:inline">budget-cadangan-….json</b> → ⋮ → Download. Dari WA: buka chatnya lalu unduh filenya.</span></li>
+   <li><b>Install aplikasinya</b><span>Buka cinofal.github.io/budget di Chrome (Android) atau Safari (iPhone) → Instal aplikasi / Tambah ke Layar Utama.</span></li>
+   <li><b>Pulihkan</b><span>Di layar sambutan ketuk <b style="display:inline">Pulihkan</b> → pilih file tadi → Pulihkan. Anggaran, transaksi, dan investasi kembali semua.</span></li>
+  </ol>
+  <p class="sm mut" style="margin:0 0 14px">Kalau di HP baru sudah ada data, isinya akan diganti dengan isi file cadangan.</p>
+  ${fromWelcome?'<label class="btn w" style="display:grid;place-items:center">Pilih file cadangan<input type="file" id="mvRes" accept=".json,application/json" class="hide"></label><button class="btn g w" id="mvBack" style="margin-top:8px">Kembali</button>':'<button class="btn w" id="mvShare">Cadangkan sekarang</button><button class="btn g w" id="mvBack" style="margin-top:8px">Tutup</button>'}`;
+  if(fromWelcome){$('#mvRes').onchange=e=>{locked=false;doRestore(e)};$('#mvBack').onclick=()=>openWelcome()}
+  else{$('#mvShare').onclick=shareBackup;$('#mvBack').onclick=close}
+  open();
+}
+$('#howMove').onclick=()=>openMoveGuide(false);
+$('#rstB').onclick=()=>{sh.innerHTML=`<b style="font-size:20px;font-weight:800">Atur ulang anggaran?</b><p class="mut">Semua pos dan angka anggaran (rencana sekarang & nanti) dikosongkan. Transaksi dan investasi <b>tidak</b> dihapus.</p><div class="row"><button class="btn g sp" id="xNo">Batal</button><button class="btn sp" id="xYes">Atur ulang</button></div>`;
+  $('#xNo').onclick=close;$('#xYes').onclick=()=>{S.budget=null;saveLocal();render();close();location.hash='#catat';openWelcome()};open()};
+$('#rstAll').onclick=()=>{const n=Object.keys(S.tx).length+Object.keys(S.inv).length;
+  sh.innerHTML=`<b style="font-size:20px;font-weight:800;color:var(--red)">Hapus semua data?</b><p class="mut">${n} transaksi, anggaran, dan data investasi akan dihapus dari HP ini dan <b>tidak bisa dikembalikan</b> kecuali dari file cadangan.</p>
+  <button class="btn w" id="xBak">Cadangkan dulu</button><div class="row" style="margin-top:8px"><button class="btn g sp" id="xNo">Batal</button><button class="btn r sp" id="xYes">Hapus semua</button></div>`;
+  $('#xBak').onclick=shareBackup;$('#xNo').onclick=close;let armed=false;
+  $('#xYes').onclick=e=>{if(!armed){armed=true;e.target.textContent='Yakin? Ketuk lagi';return}
+    try{[LK,BK,PK,DK].forEach(k=>localStorage.removeItem(k))}catch(err){}S.tx={};S.inv={};S.budget=null;S.prices={};render();showLast();renderBakNote();close();location.hash='#catat';openWelcome()};open()};
 const showLast=()=>{let t='';try{t=localStorage.getItem(BK)||''}catch(e){}$('#lastBak').textContent=t?'Cadangan terakhir: '+new Date(t).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'Belum pernah unduh cadangan.'};
-$('#bak').onclick=()=>{dl(`budget-cadangan-${today()}.json`,JSON.stringify(snapshot(),null,1),'application/json');try{localStorage.setItem(BK,new Date().toISOString())}catch(e){}showLast();$('#csvMsg').textContent='File cadangan diunduh. Simpan di Google Drive.'};
+$('#bak').onclick=()=>{dl(`budget-cadangan-${today()}.json`,JSON.stringify(snapshot(),null,1),'application/json');markBak();$('#csvMsg').textContent='File cadangan diunduh. Simpan di Google Drive.'};
 $('#csvDl').onclick=()=>{dl(`budget-transaksi-${today()}.csv`,'﻿'+csvText(),'text/csv');$('#csvMsg').textContent='CSV diunduh, bisa dibuka di Excel.'};
 $('#csv').onclick=async()=>{try{await navigator.clipboard.writeText(csvText());$('#csvMsg').textContent=`${Object.keys(S.tx).length} transaksi tersalin.`}catch(e){$('#csvMsg').textContent='Browser menolak menyalin.'}};
 async function doRestore(e){const f=e.target.files[0];e.target.value='';if(!f)return;let o;
@@ -444,7 +498,7 @@ async function doRestore(e){const f=e.target.files[0];e.target.value='';if(!f)re
   $('#rNo').onclick=()=>{close();if(!S.budget)openWelcome()};$('#rYes').onclick=()=>{S.tx=o.tx||{};S.inv=o.inv||{};S.budget=o.budget||null;S.prices=o.prices||{};saveLocal();render();locked=false;close();location.hash='#catat'};open()}
 function alertSheet(t,m){sh.innerHTML=`<b style="font-size:20px;font-weight:800">${esc(t)}</b><p class="mut">${esc(m)}</p><button class="btn w" id="aOk">Oke</button>`;$('#aOk').onclick=()=>{locked=false;close();if(!S.budget)openWelcome()};open()}
 $('#restore').onchange=doRestore;
-showLast();
+showLast();window.__bn=renderBakNote;renderBakNote();
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 function route(){const v=(location.hash||'#catat').slice(1);S.view=['catat','rekap','anggaran','investasi'].includes(v)?v:'catat';
