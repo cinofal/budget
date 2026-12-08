@@ -370,11 +370,13 @@ function openAccSetup(base,after){
   sh.innerHTML=`${wel?'<div class="sm mut" style="font-weight:600">Langkah 2 dari 2 · opsional</div>':''}<b style="font-size:${wel?22:20}px;font-weight:800;letter-spacing:-.02em">${wel?'Uangmu sekarang di mana?':'Atur rekening'}</b>
   <p class="sm mut" style="margin:6px 0 4px">Tulis nama rekening dan saldonya sekarang (lihat di aplikasi bank). Kosongkan yang tidak dipakai. Gaji nanti dibagi otomatis ke rekening ini, dan saldonya ikut dihitung saat kamu mencatat.</p>
   ${F.map(([n,d,ph],i)=>`<span class="lbl2" style="margin-top:14px">${n}<span style="font-weight:500"> · ${d}</span></span><div class="f2"><input id="as${i}" placeholder="${ph}" autocomplete="off" aria-label="Nama ${n}"><input id="ab${i}" class="num" inputmode="numeric" placeholder="Saldo sekarang" aria-label="Saldo ${n}"></div>`).join('')}
+  <div id="asMore"></div><button class="add" id="asAdd" style="padding-bottom:0">+ Tambah rekening lain</button>
   <p class="sm mut" style="margin:10px 2px 0">Saldo boleh dikosongkan dan diisi nanti di Beranda → Saldo rekening.</p>
   <button class="btn w" id="asGo" style="margin-top:14px">${wel?'Simpan & mulai':'Simpan'}</button>${wel?'<button class="btn g w" id="asSkip" style="margin-top:8px">Lewati, nanti saja</button>':''}<div id="asErr" class="sm" style="color:var(--red);margin-top:6px;text-align:center"></div>`;
   F.forEach((_,i)=>fmtIn($('#ab'+i)));
+  let nF=F.length;$('#asAdd').onclick=()=>{const i=nF++;$('#asMore').insertAdjacentHTML('beforeend',`<span class="lbl2" style="margin-top:14px">Rekening lain<span style="font-weight:500"> · mis. e-wallet, tabungan nikah</span></span><div class="f2"><input id="as${i}" placeholder="mis. BCA" autocomplete="off" aria-label="Nama rekening lain"><input id="ab${i}" class="num" inputmode="numeric" placeholder="Saldo sekarang" aria-label="Saldo rekening lain"></div>`);fmtIn($('#ab'+i));$('#as'+i).focus()};
   const fin=nb=>{locked=false;saveBudget(nb);close();if(after)after()};
-  $('#asGo').onclick=()=>{const nm=F.map((_,i)=>$('#as'+i).value.trim()),bl=F.map((_,i)=>$('#ab'+i).value.trim());
+  $('#asGo').onclick=()=>{const ix=[...Array(nF).keys()],nm=ix.map(i=>$('#as'+i).value.trim()),bl=ix.map(i=>$('#ab'+i).value.trim());
     if(!nm[0]){$('#asErr').textContent=bl.some(x=>x)||nm.some(x=>x)?'Isi nama rekening utama (tempat gaji masuk).':(wel?'Isi minimal rekening utama, atau ketuk Lewati.':'Isi nama rekening utama (tempat gaji masuk).');return}
     const nb=base||clone(B()),now=Date.now(),a=nm.map((n,i)=>n?Object.assign({id:uid(),n},bl[i]?{base:num(bl[i]),bts:now}:{}):null);
     nb.acc=a.filter(Boolean);nb.payAc=nb.sisaAc=a[0].id;
