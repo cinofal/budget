@@ -62,9 +62,9 @@ Setelah ter-install, aplikasi tampil layar penuh dan tetap bisa dibuka **tanpa i
 Buka tab **Anggaran** di bagian bawah.
 
 ### a. Pilih fase
-Saat pertama kali dibuka, aplikasi menanyakan **gaji bersih per bulan**. Ketuk **Buat anggaran** untuk mendapat saran 50/30/20 otomatis, atau **Isi sendiri** untuk mulai dari nol. Semua angka bisa diubah kapan saja di tab **Anggaran**.
+Saat pertama kali dibuka, aplikasi menanyakan **gaji bersih per bulan**. Ketuk **Buat anggaran** untuk mendapat saran 50/30/20 otomatis, **Isi sendiri** untuk mulai dari nol, atau **Pulihkan** kalau kamu punya file cadangan dari HP lama. Semua angka bisa diubah kapan saja di tab **Anggaran**.
 
-Ada dua kolom rencana: **Rencana sekarang** dan **Rencana nanti**. Isi "Rencana nanti" kalau kamu sudah tahu gajimu akan naik atau berubah. Tombol yang **aktif (berwarna gelap)** menentukan anggaran mana yang dipakai di Catat dan Rekap. Ganti ke **Rencana nanti** kalau gajimu sudah naik.
+Ada dua kolom rencana: **Rencana sekarang** dan **Rencana nanti**. Isi "Rencana nanti" kalau kamu sudah tahu gajimu akan naik atau berubah. Ketuk salah satunya untuk melihat dan mengubah isinya. Yang dipakai di Beranda dan Rekap hanya rencana yang **aktif**. Kalau kamu membuka rencana yang belum aktif, akan muncul tombol **Pakai** untuk mengaktifkannya, misalnya saat gajimu sudah naik.
 
 ### b. Isi pemasukan & potongan
 - **Gaji pokok**, **Tunjangan**, **Uang makan & transport**: isi sesuai slip gaji.
@@ -76,7 +76,7 @@ Kotak ringkasan di atas langsung menghitung:
 - **Buffer**: sisa yang belum dialokasikan. Kalau angkanya **merah**, alokasimu melebihi gaji.
 
 ### c. Atur pos pengeluaran
-Setiap pos punya **nama**, **kategori**, serta nominal Sekarang & Nanti.
+Pos dikelompokkan per kategori (Kebutuhan, Keinginan, Tabungan). Di samping tiap kelompok tertera total, persentase dari gaji, dan batas patokannya.
 
 | Kategori | Isinya | Patokan |
 |---|---|---|
@@ -85,8 +85,9 @@ Setiap pos punya **nama**, **kategori**, serta nominal Sekarang & Nanti.
 | **Tabungan** | Dana darurat, investasi | minimal 20% gaji |
 
 - **Ubah angka**: ketuk kotaknya, ketik, lalu ketuk di luar kotak. Perubahan langsung tersimpan.
-- **Tambah pos**: ketuk **+ Tambah pos** di bawah daftar, lalu ganti nama "Pos baru".
-- **Hapus pos**: ketuk **×** di kanan pos.
+- **Ganti nama**: ketuk nama posnya, lalu ketik.
+- **Tambah pos**: ketuk **+ Tambah pos …** di bawah kelompok yang sesuai, lalu ganti nama "Pos baru".
+- **Pindah kelompok / hapus pos**: ketuk **⋯** di kanan pos.
 
 Di bagian paling bawah, **Cek alokasi rencana** menunjukkan apakah rencanamu sudah sesuai patokan 50/30/20 (**✓ Aman** atau **⚠ Cek**).
 
@@ -96,31 +97,40 @@ Di bagian paling bawah, **Cek alokasi rencana** menunjukkan apakah rencanamu sud
 
 ## 3. Catat transaksi harian
 
-Buka tab **Catat**.
+Buka tab **Beranda**.
 
-### Menambah catatan
-1. Ketuk tombol **+ Catat** di kanan bawah. Akan muncul slip isian.
-2. Pilih **Keluar** (pengeluaran) atau **Masuk** (pemasukan) di kiri atas.
-3. Ketik **jumlah**. Titik ribuan muncul sendiri, jadi cukup ketik `25000`.
-4. Pilih **kategori**:
-   - Untuk *Keluar*, kategorinya adalah semua pos anggaranmu ditambah *Lainnya*.
-   - Untuk *Masuk*, kategorinya *Gaji* atau *Pemasukan lain*.
-5. Isi **keterangan** (boleh dikosongkan), misalnya "Makan siang warteg".
-6. Pilih **metode bayar**: Tunai, QRIS, GoPay, Transfer bank, dan seterusnya.
-7. **Tanggal** otomatis terisi hari ini. Ganti kalau mencatat transaksi kemarin.
-8. Ketuk **Simpan**.
+### Cara tercepat: ketik cepat
+Di kolom **Ketik cepat**, tulis seperti sedang mengirim pesan, lalu tekan **→** (atau Enter):
+
+| Kamu ketik | Tercatat sebagai |
+|---|---|
+| `makan siang 25rb qris` | Rp25.000 · Makan · QRIS |
+| `grab ke kantor 22rb ovo` | Rp22.000 · Transport · OVO |
+| `bayar kos 1,2jt transfer` | Rp1.200.000 · Kos / sewa · Transfer bank |
+| `gaji 6jt bca` | **Pemasukan** Rp6.000.000 · Gaji · Transfer bank |
+
+- Satuan yang dikenali: `rb`, `ribu`, `k`, `jt`, `juta`. Angka biasa juga bisa, misalnya `25000`.
+- Metode bayar dikenali dari kata seperti `qris`, `tunai`/`cash`, `gopay`, `ovo`, `dana`, `shopeepay`, `bca`/`bri`/`mandiri`/`tf` (Transfer bank), `debit`, `cc`, dan `paylater`. Kalau tidak disebut, aplikasi memakai metode terakhir yang kamu pakai.
+- Kata `gaji`, `bonus`, `thr`, atau `terima` otomatis dicatat sebagai **pemasukan**.
+- Sebelum tersimpan, slip isian selalu muncul dulu untuk dicek. Kalau tebakan kategorinya salah, cukup ketuk kategori yang benar, lalu **Simpan**.
+
+### Lewat tombol +
+1. Ketuk tombol biru **+** di tengah menu bawah.
+2. Pilih **Pengeluaran** atau **Pemasukan**.
+3. Ketik jumlahnya di **keypad angka** (⌫ untuk menghapus, `000` untuk tiga nol sekaligus).
+4. Ketuk **ikon kategori**.
+5. Isi catatan kalau perlu, lalu pilih tanggal (**Hari ini**, **Kemarin**, atau **Tanggal lain**) dan metode bayar.
+6. Ketuk **Simpan**.
 
 ### Mengubah atau menghapus
-- **Ketuk transaksinya** di daftar, ubah isinya, lalu ketuk **Simpan**.
-- Untuk menghapus, ketuk **Hapus**, lalu ketuk sekali lagi pada **Yakin hapus?**. Transaksi yang sudah dihapus tidak bisa dikembalikan.
+Ketuk transaksinya di daftar, ubah isinya, lalu ketuk **Simpan**. Untuk menghapus, ketuk **Hapus** lalu **Yakin hapus?**.
 
-### Membaca layar Catat
-- **Sisa uang bulan ini** (angka besar) = total masuk − total keluar bulan ini. Kalau minus, angkanya berwarna merah.
-- **Penggaris di bawahnya** menunjukkan pengeluaran dibandingkan total anggaran. Tiap strip = 10%. Kalau melewati 100%, penggaris berubah jadi arsiran merah.
-- **Daftar transaksi** dikelompokkan per hari. Tanggal ada di kolom kiri (di balik garis merah), dan **subtotal hari itu** ada di bawah tiap kelompok.
-- **Ganti bulan** dengan tombol **‹ ›** di kiri atas untuk melihat bulan lalu.
-
-> **Tips:** catat setiap kali bayar, saat itu juga. Kalau ditunda sampai malam, biasanya ada yang lupa.
+### Membaca Beranda
+- **Sisa anggaran bulan ini**: total anggaran dikurangi yang sudah keluar.
+- **Aman dipakai Rp… /hari**: sisa anggaran Kebutuhan + Keinginan dibagi sisa hari di bulan ini. Kalau setiap hari belanjamu di bawah angka ini, anggaranmu cukup sampai akhir bulan.
+- **Tiga bar warna**: Kebutuhan (biru), Keinginan (oranye), Tabungan (hijau). Bar berubah merah kalau sudah melebihi anggaran.
+- **Masuk / Keluar / Saldo**: ringkasan uang yang benar-benar masuk dan keluar bulan ini.
+- Ganti bulan dengan tombol **‹ ›** di atas.
 
 ---
 
@@ -236,8 +246,8 @@ File cadangannya sama untuk kedua HP. Unduh cadangan di HP lama → simpan ke Go
 
 | Kapan | Yang dilakukan | Waktu |
 |---|---|---|
-| **Setiap bayar** | + Catat: jumlah, kategori, metode | 10 detik |
-| **Hari gajian** | Catat *Masuk → Gaji*. Langsung pindahkan uang dana darurat & investasi, lalu catat sebagai pengeluaran pos *Dana darurat / tabungan* dan *Investasi*. Bayar diri sendiri dulu. | 2 menit |
+| **Setiap bayar** | Ketik cepat (`makan 25rb qris`) atau tombol **+** | 5 detik |
+| **Hari gajian** | Ketik cepat `gaji …` (atau **+** → Pemasukan → Gaji). Langsung pindahkan uang dana darurat & investasi, lalu catat sebagai pengeluaran pos *Dana darurat / tabungan* dan *Investasi*. Bayar diri sendiri dulu. | 2 menit |
 | **Tiap Minggu malam** | Buka **Rekap**, cek pos yang mulai merah, lalu rem pengeluaran di pos itu. | 2 menit |
 | **Akhir bulan** | Cek Rekap & 50/30/20 → pindahkan sisa uang ke tabungan → **Unduh cadangan** ke Google Drive. | 5 menit |
 | **Tiap 3 bulan** | Tinjau ulang angka di **Anggaran**, misalnya kalau tarif kos atau listrik naik, atau gaji sudah naik (aktifkan **Rencana nanti**). | 10 menit |
@@ -248,7 +258,8 @@ File cadangannya sama untuk kedua HP. Unduh cadangan di HP lama → simpan ke Go
 
 ### Umum
 
-**Kategori yang saya mau tidak ada.**Tambahkan lewat **Anggaran → + Tambah pos**. Kategori itu otomatis muncul di slip Catat. Kalau tidak mau menganggarkannya, pakai kategori *Lainnya*.
+**Kategori yang saya mau tidak ada.**
+Tambahkan lewat **Anggaran → + Tambah pos**. Kategori itu otomatis muncul sebagai ikon di slip isian. Kalau tidak mau menganggarkannya, pakai kategori *Lainnya*.
 
 **Pos di Rekap tidak menghitung transaksi lama.**
 Kemungkinan nama pos sudah diganti. Kembalikan nama pos seperti semula, atau ubah kategori transaksi lamanya.
@@ -303,7 +314,7 @@ Itu mengikuti pengaturan iPhone. Ubah lewat **Pengaturan → Umum → Bahasa & W
 ### Isi folder
 | File | Fungsi |
 |---|---|
-| `index.html` | Aplikasinya (Catat, Rekap, Anggaran, Investasi) |
+| `index.html` | Aplikasinya (Beranda, Rekap, Anggaran, Investasi) |
 | `manifest.json` | Nama, ikon, warna, mode layar penuh |
 | `sw.js` | Service worker, untuk mode offline |
 | `icons/` | Ikon aplikasi |
