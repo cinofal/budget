@@ -119,6 +119,7 @@ Kalau gajimu dibagi ke beberapa rekening (misalnya BRI untuk kebutuhan, BSI untu
 - **Pindahkan pos ke rekening lain**: ketuk **⋯** di kanan pos → pilih rekening, atau ketuk **⋯** di kanan rekening → ketuk pos-posnya.
 - **Ganti rekening penerima gaji / sisa**: ketuk **⋯** di kanan rekening → **Peran**. Sisa yang belum dialokasikan ikut rekening utama, kecuali kamu pindahkan.
 - **Tambah / hapus rekening**: **+ Tambah rekening**, atau **⋯** → Hapus rekening.
+- **Ganti nama rekening**: ketuk namanya di daftar Pembagian gaji, atau ketuk kartu rekening di Beranda / **⋯** → Nama rekening → Ganti. Saldo dan transaksi tetap terhubung.
 
 **Saldo rekening (sinkron manual dengan bank)**
 1. Buka aplikasi bank, lihat saldonya. Di Beranda → **Saldo rekening**, ketuk rekeningnya → ketik saldo → **Samakan**.

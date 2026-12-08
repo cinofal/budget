@@ -415,6 +415,8 @@ function openAccSetup(base,after){
 function openAcc(i,focusBal){
   const b=B(),a=b.acc[i],R=accRoles(b),isPay=R.pay===a.id,cur=accBal(a);
   sh.innerHTML=`<div class="row">${accIco}<b style="font-size:18px">${esc(a.n)}</b><span class="sp"></span>${cur!=null?`<b class="num ${cur<0?'over':''}">${rp(cur)}</b>`:''}</div>
+  <span class="lbl2" style="margin-top:16px">Nama rekening</span>
+  <div class="row"><input id="acName" value="${esc(a.n)}" autocomplete="off" aria-label="Nama rekening"><button class="btn g" id="acRen" style="flex:none">Ganti</button></div>
   <span class="lbl2" style="margin-top:16px">Saldo di aplikasi bank sekarang</span>
   <div class="row"><input id="acBal" class="num" inputmode="numeric" placeholder="mis. 2.350.000" value="" style="font-weight:700"><button class="btn" id="acSync" style="flex:none">Samakan</button></div>
   <p class="sm mut" style="margin:6px 2px 0">${a.bts?'Terakhir disamakan '+new Date(a.bts).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})+'. ':''}Buka aplikasi bank, ketik saldonya di sini. Setelah itu transaksi yang dicatat dari rekening ini dan transfer gajian menambah/mengurangi saldo otomatis.</p>
@@ -426,6 +428,8 @@ function openAcc(i,focusBal){
   <div class="row" style="margin-top:14px"><button class="btn r" id="acDel">Hapus rekening</button><button class="btn g sp" id="acOk">Selesai</button></div>`;
   const upd=f=>{const nb=clone(B());f(nb);saveBudget(nb);openAcc(i)};
   fmtIn($('#acBal'));
+  const ren=()=>{const n=$('#acName').value.trim();if(n&&n!==a.n)upd(nb=>{nb.acc[i].n=n})};
+  $('#acRen').onclick=ren;$('#acName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ren()}};
   $('#acSync').onclick=()=>{const raw=$('#acBal').value.trim();if(!raw){$('#acBal').focus();return}upd(nb=>{nb.acc[i].base=num(raw);nb.acc[i].bts=Date.now()})};
   if(focusBal&&cur==null)setTimeout(()=>$('#acBal').focus(),250);
   sh.querySelectorAll('[data-pj]').forEach(x=>x.onclick=()=>upd(nb=>{const r=nb.pos[+x.dataset.pj];if(R.of(r)!==a.id)r.ac=a.id;else if(!isPay)delete r.ac}));
@@ -433,7 +437,7 @@ function openAcc(i,focusBal){
   $('#acSis').onclick=()=>upd(nb=>{nb.sisaAc=a.id});
   let armed=false;$('#acDel').onclick=e=>{if(!armed){armed=true;e.target.textContent='Yakin hapus?';return}
     const nb=clone(B());nb.acc.splice(i,1);nb.pos.forEach(r=>{if(r.ac===a.id)delete r.ac});if(nb.payAc===a.id)delete nb.payAc;if(nb.sisaAc===a.id)delete nb.sisaAc;if(!nb.acc.length)delete nb.acc;saveBudget(nb);close()};
-  $('#acOk').onclick=close;open();
+  $('#acOk').onclick=()=>{const n=$('#acName').value.trim();if(n&&n!==a.n){const nb=clone(B());nb.acc[i].n=n;saveBudget(nb)}close()};open();
 }
 function portfolio(){const H={};Object.values(S.inv).slice().sort((a,b)=>a.d.localeCompare(b.d)||(a.ts||0)-(b.ts||0)).forEach(t=>{const k=(t.kode||'?').toUpperCase(),h=H[k]=H[k]||{k,ins:t.ins,qty:0,cost:0,div:0,real:0};
   if(t.j==='Beli'){h.qty+=t.q;h.cost+=t.v}else if(t.j==='Jual'){const a=h.qty?h.cost/h.qty:0;h.real+=t.v-a*t.q;h.cost-=a*t.q;h.qty-=t.q}else h.div+=t.v});return Object.values(H)}
