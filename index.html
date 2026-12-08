@@ -138,6 +138,8 @@ h1{font:800 26px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.
   <div class="card" id="rAlloc"></div>
   <div class="sh"><b>Per kategori</b><span id="rCatSub"></span></div>
   <div class="list" id="rCats"></div>
+  <div id="rAccWrap"><div class="sh"><b>Per rekening</b><span>keluar periode ini</span></div>
+  <div class="list" id="rAccList"></div></div>
   <div class="sh"><b>Per metode bayar</b></div>
   <div class="list" id="rPay"></div>
   <div class="sh"><b>Data & cadangan</b></div>
@@ -147,7 +149,7 @@ h1{font:800 26px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.
     <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn g" id="bak">Unduh file</button><label class="btn g" style="display:grid;place-items:center">Pulihkan<input type="file" id="restore" accept=".json,application/json" class="hide"></label></div>
     <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn g" id="csvDl">Unduh CSV</button><button class="btn g" id="csv">Salin CSV</button></div>
     <button class="link" id="howMove">Cara pindah ke HP baru →</button><br><button class="link" id="replayTut" style="padding-top:6px">Lihat tutorial lagi →</button>
-    <div class="sm mut" id="csvMsg" style="margin-top:10px"></div><div class="sm mut" id="lastBak"></div><div class="sm mut" style="margin-top:6px">Versi aplikasi: 8 Des 2026 v6 (tampilan baru)</div>
+    <div class="sm mut" id="csvMsg" style="margin-top:10px"></div><div class="sm mut" id="lastBak"></div><div class="sm mut" style="margin-top:6px">Versi aplikasi: 8 Des 2026 v7 (rekap per rekening)</div>
   </div>
   <div class="sh"><b>Atur ulang</b></div>
   <div class="card">
@@ -427,6 +429,11 @@ function renderRekap(list,T,P,G){
   const pr=pRange(S.month),el=S.month===curP()?(dayDiff(pr[0],today())+1)/(dayDiff(pr[0],pr[1])+1):1;
   $('#rCats').innerHTML=rows.map(r=>{const f=r.b?r.u/r.b:(r.u?1.01:0),left=r.b-r.u,fast=r.b&&f<.98&&el<1&&f>el+.15&&r.k!=='Tabungan'&&(cnt[r.n]||0)>1;return `<div class="crow">${ico(r.n,r.k)}<div class="t"><div class="row"><b class="sp">${esc(r.n)}${fast?' <span class="pill" style="color:var(--kn);background:var(--kns);margin-left:4px">cepat habis</span>':''}</b><span class="num">${rp(r.u)}</span></div><div class="meter"><i style="width:${Math.min(100,f*100)}%;background:${!r.b?'var(--mut)':f>1?'var(--red)':GCOL[r.k]}"></i></div><div class="row sm" style="margin:6px 0 0">${r.b?`<span class="mut sp">dari ${rp(r.b)}</span><span class="num ${left<0?'over':'mut'}">${left<0?'lebih '+rp(-left):'sisa '+rp(left)}</span>`:'<span class="mut sp">tanpa anggaran · tambahkan pos di Anggaran</span>'}</div></div></div>`}).join('')||`<div class="empty">Belum ada anggaran atau pengeluaran.</div>`;
   const bp={};list.filter(t=>t.t==='out').forEach(t=>bp[t.pay||'Lainnya']=(bp[t.pay||'Lainnya']||0)+t.amt);
+  {const acc=B().acc||[],ids=acc.map(a=>a.id),o={},i={};
+    list.forEach(t=>{if(t.cat===SA)return;const k=ids.includes(t.ac)?t.ac:'-';if(t.t==='out')o[k]=(o[k]||0)+t.amt;else i[k]=(i[k]||0)+t.amt});
+    $('#rAccWrap').classList.toggle('hide',!acc.length);
+    const rows=acc.map(a=>({id:a.id,n:a.n})).concat([{id:'-',n:'Tidak dicatat rekeningnya'}]).filter(r=>o[r.id]||i[r.id]).sort((a,b)=>(o[b.id]||0)-(o[a.id]||0));
+    $('#rAccList').innerHTML=rows.map(r=>{const v=o[r.id]||0,f=T.o?v/T.o:0;return `<div class="crow"><div class="t"><div class="row" style="margin-bottom:6px"><b class="sp">${esc(r.n)}</b><span class="num">${rp(v)}</span><span class="mut sm num" style="width:40px;text-align:right">${pct(f)}</span></div><div class="meter"><i style="width:${f*100}%;background:var(--acc)"></i></div>${i[r.id]?`<div class="sm mut" style="margin-top:6px">Masuk <span class="num" style="color:var(--tb)">+${rp(i[r.id])}</span></div>`:''}</div></div>`}).join('')||`<div class="empty">Belum ada transaksi yang tercatat rekeningnya.</div>`}
   $('#rPay').innerHTML=Object.entries(bp).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="crow"><div class="t"><div class="row" style="margin-bottom:6px"><b class="sp">${esc(k)}</b><span class="num">${rp(v)}</span><span class="mut sm num" style="width:40px;text-align:right">${pct(v/T.o)}</span></div><div class="meter"><i style="width:${v/T.o*100}%;background:var(--ink);opacity:.75"></i></div></div></div>`).join('')||`<div class="empty">Belum ada pengeluaran.</div>`;
 }
 function renderAnggaran(){
