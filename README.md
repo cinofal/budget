@@ -61,7 +61,7 @@ Setelah ter-install, aplikasi tampil layar penuh dan tetap bisa dibuka **tanpa i
 ## 2. Pertama kali: atur anggaran
 
 Saat pertama dibuka, ada layar sambutan dua langkah:
-1. **Gaji bersih**: ketik gajimu (mis. 7,5jt) → **Lanjut**. Aplikasi menyusun saran anggaran 50/30/20. Pilih **Isi sendiri** kalau mau mengisi semua pos sendiri.
+1. **Gaji bersih & tanggal gajian**: ketik gajimu (mis. 7,5jt) dan tanggal gajian (mis. 25) → **Lanjut**. Aplikasi menyusun saran anggaran 50/30/20. Pilih **Isi sendiri** kalau mau mengisi semua pos sendiri.
 2. **Uangmu sekarang di mana?** (opsional): tulis nama rekening utama (tempat gaji masuk), rekening dana darurat, dan rekening investasi, beserta saldonya sekarang dari aplikasi bank. Ketuk **Lewati** kalau mau diisi nanti.
 
 Setelah itu, anggaran bisa diubah kapan saja di tab **Anggaran** di bagian bawah.
@@ -98,7 +98,18 @@ Pos dikelompokkan per kategori (Kebutuhan, Keinginan, Tabungan). Di samping tiap
 
 Di bagian paling bawah, **Cek alokasi rencana** menunjukkan apakah rencanamu sudah sesuai patokan 50/30/20 (**✓ Aman** atau **⚠ Cek**).
 
-### d. Pembagian gaji ke rekening (opsional)
+### d. Tanggal gajian & periode anggaran
+Isi **Gajian tiap tanggal** di kartu ringkasan paling atas tab Anggaran (atau di layar sambutan). Contoh gajian tanggal 25:
+
+- Periode **Desember** = 25 Nov – 24 Des. Rentangnya tampil di samping nama bulan di Beranda.
+- **Aman dipakai per hari** dihitung sampai gajian berikutnya, bukan sampai akhir bulan kalender.
+- Rekap 50/30/20 dan CSV (kolom *Periode*) mengikuti periode ini.
+- Gaji yang cair 1–3 hari lebih awal (mis. tanggal 25 jatuh di hari Minggu) tetap dihitung ke periode baru, asal kategorinya **Gaji**.
+- Di hari-hari pertama periode, Beranda mengingatkan untuk mencatat gaji, lalu membaginya ke rekening lain.
+
+Kosongkan isian tanggal gajian kalau ingin periode ikut bulan kalender (tanggal 1 sampai akhir bulan).
+
+### e. Pembagian gaji ke rekening (opsional)
 Kalau gajimu dibagi ke beberapa rekening (misalnya BRI untuk kebutuhan, BSI untuk dana darurat, Bank Jago untuk investasi), atur di bagian **Pembagian gaji** paling bawah tab Anggaran.
 
 1. Ketuk **Atur rekening**, tulis nama rekening utama (tempat gaji masuk), rekening dana darurat, dan rekening investasi. Kosongkan yang tidak dipakai.
@@ -111,9 +122,11 @@ Kalau gajimu dibagi ke beberapa rekening (misalnya BRI untuk kebutuhan, BSI untu
 
 **Saldo rekening (sinkron manual dengan bank)**
 1. Buka aplikasi bank, lihat saldonya. Di Beranda → **Saldo rekening**, ketuk rekeningnya → ketik saldo → **Samakan**.
-2. Sejak itu saldo berjalan sendiri: pengeluaran/pemasukan yang dicatat dengan pilihan **Dari rekening / Masuk ke rekening** mengurangi atau menambah saldonya. Ketik cepat juga kenal nama rekening, mis. "makan 25rb bri".
+2. Sejak itu saldo berjalan sendiri: pengeluaran/pemasukan yang dicatat dengan pilihan **Dari rekening / Masuk ke rekening** mengurangi atau menambah saldonya. Ketik cepat juga kenal nama rekening, mis. "makan 25rb bri". Kalau metode bayarnya **Transfer bank**, pilih banknya (BRI, BSI, BCA, Mandiri, dll.; rekeningmu tampil paling depan). Kalau bank itu rekeningmu, "Dari rekening" ikut terisi otomatis.
 3. Saat gajian: catat gaji (Pemasukan → masuk ke rekening utama), transfer di aplikasi bank, lalu ketuk **Sudah ditransfer semua** di tab Anggaran. Saldo pindah otomatis antar rekening (bisa dibatalkan).
 4. Kalau angkanya beda dengan aplikasi bank (ada biaya admin, bunga, transaksi lupa dicatat), samakan lagi kapan saja. Transaksi sebelum waktu disamakan tidak dihitung ulang.
+
+> **Saldo rekening ≠ Masuk/Keluar/Selisih.** Saldo rekening = uang yang ada di bank sekarang. Masuk/Keluar/Selisih dan porsi 50/30/20 = arus uang periode ini, dihitung dari transaksi yang kamu catat (mis. gaji). Mengisi saldo tidak dihitung sebagai pemasukan. Transaksi yang tanggalnya sebelum hari kamu menyamakan saldo tidak mengubah saldo rekening, karena sudah termasuk di saldo bank.
 
 > Aplikasi tidak tersambung langsung ke bank, jadi saldo diisi manual. Ini sengaja: data tetap hanya di HP kamu.
 
