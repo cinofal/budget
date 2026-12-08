@@ -129,6 +129,8 @@ Kalau gajimu dibagi ke beberapa rekening (misalnya BRI untuk kebutuhan, BSI untu
 
 > **Saldo rekening ≠ Masuk/Keluar/Selisih.** Saldo rekening = uang yang ada di bank sekarang. Masuk/Keluar/Selisih dan porsi 50/30/20 = arus uang periode ini, dihitung dari transaksi yang kamu catat (mis. gaji). Mengisi saldo tidak dihitung sebagai pemasukan. Transaksi yang tanggalnya sebelum hari kamu menyamakan saldo tidak mengubah saldo rekening, karena sudah termasuk di saldo bank.
 
+**Pakai saldo rekening sebagai modal.** Kalau belum ada pemasukan tercatat di periode ini (mis. baru mulai pakai aplikasi di tengah bulan), Beranda dan Rekap menawarkan **Pakai saldo rekening sebagai modal**. Total saldo yang kamu isi dicatat sebagai pemasukan "Saldo awal" di awal periode, sehingga Masuk, Selisih, dan porsi 50/30/20 langsung terisi. Saldo rekening tidak berubah. Hapus transaksi "Saldo awal" itu kalau kamu lebih suka mencatat gaji sendiri.
+
 > Aplikasi tidak tersambung langsung ke bank, jadi saldo diisi manual. Ini sengaja: data tetap hanya di HP kamu.
 
 > **Nama pos = nama kategori saat mencatat.** Kalau pos "Makan" diganti jadi "Makan harian", transaksi lama yang tercatat sebagai "Makan" tidak lagi dihitung ke pos itu. Sebaiknya ganti nama pos di awal bulan saja.

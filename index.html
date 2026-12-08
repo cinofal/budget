@@ -132,7 +132,7 @@ h1{font:800 26px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.
     <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn g" id="bak">Unduh file</button><label class="btn g" style="display:grid;place-items:center">Pulihkan<input type="file" id="restore" accept=".json,application/json" class="hide"></label></div>
     <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn g" id="csvDl">Unduh CSV</button><button class="btn g" id="csv">Salin CSV</button></div>
     <button class="link" id="howMove">Cara pindah ke HP baru →</button><br><button class="link" id="replayTut" style="padding-top:6px">Lihat tutorial lagi →</button>
-    <div class="sm mut" id="csvMsg" style="margin-top:10px"></div><div class="sm mut" id="lastBak"></div>
+    <div class="sm mut" id="csvMsg" style="margin-top:10px"></div><div class="sm mut" id="lastBak"></div><div class="sm mut" style="margin-top:6px">Versi aplikasi: 8 Des 2026 v2 (saldo awal)</div>
   </div>
   <div class="sh"><b>Atur ulang</b></div>
   <div class="card">
@@ -243,7 +243,8 @@ const GROUPS=['Kebutuhan','Keinginan','Tabungan'];
 const PATOK={Kebutuhan:.5,Keinginan:.3,Tabungan:.2};
 const GCOL={Kebutuhan:'var(--kb)',Keinginan:'var(--kn)',Tabungan:'var(--tb)'};
 const PAY=['QRIS','Tunai','Transfer bank','GoPay','OVO','DANA','ShopeePay','Kartu debit','Kartu kredit','Paylater','Lainnya'];
-const INCAT=['Gaji','Pemasukan lain'];
+const INCAT=['Gaji','Saldo awal','Pemasukan lain'];
+const SA='Saldo awal';
 const BANKS=['BCA','BRI','BNI','Mandiri','BSI','Bank Jago','SeaBank','blu','CIMB Niaga','Permata','BTN','Danamon'];
 const isTf=p=>/^Transfer /.test(p||'');
 const tfBanks=()=>{const out=[];[...(B().acc||[]).map(a=>a.n),...BANKS].forEach(n=>{if(!out.some(x=>x.toLowerCase()===n.toLowerCase()))out.push(n)});return out};
@@ -255,7 +256,7 @@ const DEF={phase:'pg2',
 
 /* ikon kategori */
 const P_={home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',bolt:'M13 3L5 14h6l-1 7 8-11h-6z',bowl:'M4 11h16a8 8 0 0 1-16 0zM9 4c-1 1 1 2 0 4M13 4c-1 1 1 2 0 4',bus:'M6 4h12a2 2 0 0 1 2 2v10H4V6a2 2 0 0 1 2-2zM4 11h16M7 20v-4M17 20v-4',wifi:'M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M9 16a4.5 4.5 0 0 1 6 0M12 19.5v.01',drop:'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',shirt:'M8 4l4 2 4-2 4 4-3 3v9H7v-9L4 8z',cup:'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h2a2 2 0 0 1 0 4h-2M8 3.5v2.5M12 3.5v2.5',card:'M3 6h18v12H3zM3 10h18M7 15h4',fit:'M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',chart:'M4 19h16M5 15l4-4 3 3 7-7M15 7h4v4',wallet:'M3 7h16a2 2 0 0 1 2 2v10H3zM3 7l12-3v3M16 13h2',dots:'M6 12h.01M12 12h.01M18 12h.01'};
-const iconKey=n=>{n=(n||'').toLowerCase();return /kos|sewa|rumah|kontrak/.test(n)?'home':/listrik|pln|token/.test(n)?'bolt':/makan|minum|warteg|food|sarapan|nasi|belanja dapur|sayur/.test(n)?'bowl':/transport|bensin|ojek|ojol|grab|gojek|maxim|taksi|angkot|bus|krl|mrt|tol|parkir/.test(n)?'bus':/internet|pulsa|wifi|kuota/.test(n)?'wifi':/harian|sabun|mandi|toilet/.test(n)?'drop':/laundry|cuci|baju|pakaian/.test(n)?'shirt':/hiburan|jajan|nongkrong|kopi|nonton|snack|boba/.test(n)?'cup':/cicilan|kredit|paylater|utang|hutang/.test(n)?'card':/gym|olahraga|hobi|lari/.test(n)?'fit':/darurat|tabung/.test(n)?'shield':/invest|saham|reksa|emas/.test(n)?'chart':/gaji|pemasukan|bonus|thr/.test(n)?'wallet':'dots'};
+const iconKey=n=>{n=(n||'').toLowerCase();return /kos|sewa|rumah|kontrak/.test(n)?'home':/listrik|pln|token/.test(n)?'bolt':/makan|minum|warteg|food|sarapan|nasi|belanja dapur|sayur/.test(n)?'bowl':/transport|bensin|ojek|ojol|grab|gojek|maxim|taksi|angkot|bus|krl|mrt|tol|parkir/.test(n)?'bus':/internet|pulsa|wifi|kuota/.test(n)?'wifi':/harian|sabun|mandi|toilet/.test(n)?'drop':/laundry|cuci|baju|pakaian/.test(n)?'shirt':/hiburan|jajan|nongkrong|kopi|nonton|snack|boba/.test(n)?'cup':/cicilan|kredit|paylater|utang|hutang/.test(n)?'card':/gym|olahraga|hobi|lari/.test(n)?'fit':/darurat|tabung/.test(n)?'shield':/invest|saham|reksa|emas/.test(n)?'chart':/gaji|pemasukan|bonus|thr|saldo/.test(n)?'wallet':'dots'};
 const ico=(n,g)=>`<span class="ic g-${g||'x'}"><svg viewBox="0 0 24 24"><path d="${P_[iconKey(n)]}"/></svg></span>`;
 
 /* ---------- penyimpanan ---------- */
@@ -312,20 +313,30 @@ function renderHome(list,T,P,G){
   $('#txList').innerHTML=`<div class="list">${Object.keys(days).map(d=>{const out=days[d].filter(t=>t.t==='out').reduce((s,t)=>s+t.amt,0);
     return `<div class="dayh"><span>${esc(dayLabel(d))}</span><span class="num">${out?'−'+rp(out).replace('−',''):''}</span></div>${days[d].map(t=>`<button class="tx" data-id="${esc(t.id)}">${ico(t.cat,txGroup(t))}<span class="t"><b>${esc(t.note||t.cat)}</b><small>${esc(t.note?t.cat+' · ':'')}${esc(t.pay||'')}${esc(accName(t.ac)?' · '+accName(t.ac):'')}</small></span><span class="a num ${t.t==='in'?'in':''}">${t.t==='in'?'+':'−'}${rp(t.amt)}</span></button>`).join('')}`}).join('')}</div>`;
 }
+/* saldo rekening sebagai modal periode (kalau belum ada pemasukan tercatat) */
+const modalSum=()=>(B().acc||[]).reduce((s,a)=>s+(a.base==null?0:Math.max(0,a.base)),0);
+const MK='budget-bulanan-modaldismiss';
+function useModal(){const m=S.month,amt=modalSum();if(!amt)return;
+  put('tx',uid(),{t:'in',amt,cat:SA,pay:'Lainnya',note:'Saldo rekening dipakai sebagai modal',d:pRange(m)[0],ts:Date.now()})}
+const modalOffer=list=>S.month===curP()&&!list.some(t=>t.t==='in')&&modalSum()>0;
 function renderPayNote(list){
   const el=$('#payNote'),cur=curP();let h='';
   if(S.budget&&payD()>1&&S.month===cur){const d=dayDiff(pRange(cur)[0],today());
     if(d>=0&&d<=3){const gaji=list.some(t=>t.t==='in'&&t.cat==='Gaji'),acc=B().acc||[],moved=Object.values(S.mv).some(m=>m.tag==='gaji-'+cur);
       if(!gaji)h=`<div class="bnote" style="background:var(--tbs)"><span class="sp"><b>Gajian!</b> Catat gaji yang masuk supaya periode ${esc(mLabel(cur))} dimulai.</span><button class="btn" id="pnGaji">Catat gaji</button></div>`;
       else if(acc.length>1&&!moved)h=`<div class="bnote" style="background:var(--kbs)"><span class="sp">Gaji sudah tercatat. Sudah dibagi ke rekening lain?</span><button class="btn" id="pnTf">Lihat</button></div>`}}
+  if(!h&&modalOffer(list)){let dis='';try{dis=localStorage.getItem(MK)||''}catch(e){}
+    if(dis!==S.month)h=`<div class="bnote" style="background:var(--kbs)"><span class="sp">Belum ada pemasukan ${payD()>1?'periode':'bulan'} ini. Pakai saldo rekening <b class="num">${rp(modalSum())}</b> sebagai modal?</span><button class="btn" id="pnModal">Pakai</button><button class="x" id="pnModalX" aria-label="Nanti saja">×</button></div>`}
   el.innerHTML=h;
+  if($('#pnModal'))$('#pnModal').onclick=useModal;
+  if($('#pnModalX'))$('#pnModalX').onclick=()=>{try{localStorage.setItem(MK,S.month)}catch(e){}renderPayNote(list)};
   if($('#pnGaji'))$('#pnGaji').onclick=()=>openTx(null,{t:'in',cat:'Gaji',note:'Gaji '+mLabel(cur),...((B().acc||[]).length?{ac:accRoles(B()).pay}:{})});
   if($('#pnTf'))$('#pnTf').onclick=()=>{location.hash='#anggaran';setTimeout(()=>$('#aAcc').scrollIntoView({behavior:'smooth'}),80)};
 }
 function renderRekap(list,T,P,G){
   $('#rTrio').innerHTML=$('#trio').innerHTML;$('#rAllocSub').textContent='dari pemasukan '+(payD()>1?'periode':'bulan')+' ini';
   const base=T.i;
-  if(!base)$('#rAlloc').innerHTML=`<div class="empty" style="padding:14px 6px"><b>Belum ada pemasukan ${payD()>1?'periode':'bulan'} ini</b>Porsi dihitung dari gaji yang diterima, bukan dari saldo rekening. Catat gaji terakhirmu${payD()>1?' (tanggal '+esc(parseD(pRange(S.month)[0]).toLocaleDateString('id-ID',{day:'numeric',month:'short'}))+')':''} lewat tombol + → Pemasukan → Gaji.</div>`;
+  if(!base)$('#rAlloc').innerHTML=`<div class="empty" style="padding:14px 6px"><b>Belum ada pemasukan ${payD()>1?'periode':'bulan'} ini</b>Porsi dihitung dari gaji yang diterima, bukan dari saldo rekening. Catat gaji terakhirmu${payD()>1?' (tanggal '+esc(parseD(pRange(S.month)[0]).toLocaleDateString('id-ID',{day:'numeric',month:'short'}))+')':''} lewat tombol + → Pemasukan → Gaji.${modalOffer(list)?`<button class="btn w" id="rModal" style="margin-top:14px">Pakai saldo rekening ${rp(modalSum())} sebagai modal</button><div class="sm mut" style="margin-top:6px">Dicatat sebagai pemasukan "Saldo awal". Saldo rekening tidak berubah. Bisa dihapus kapan saja dari daftar transaksi.</div>`:''}</div>`,$('#rModal')&&($('#rModal').onclick=useModal);
   else{const left=Math.max(0,base-T.o),parts=GROUPS.map(k=>({k,v:G[k]+(k==='Tabungan'?left:0)}));
     $('#rAlloc').innerHTML=`<div class="alloc">${parts.map(x=>`<i style="width:${Math.min(100,x.v/base*100)}%;background:${GCOL[x.k]}"></i>`).join('')}</div>
     <div class="leg">${parts.map(x=>{const v=x.v/base,ok=x.k==='Tabungan'?v>=PATOK[x.k]:v<=PATOK[x.k];return `<div class="row"><span class="dot" style="background:${GCOL[x.k]}"></span><span>${x.k}${x.k==='Tabungan'?' + sisa':''}</span><span class="sp"></span><b class="num">${pct(v)}</b><span class="pill ${ok?'ok':'no'}">${x.k==='Tabungan'?'min':'maks'} ${pct(PATOK[x.k])}</span></div>`}).join('')}</div>`}
@@ -358,7 +369,7 @@ function renderAnggaran(){
 /* ---------- pembagian gaji ke rekening ---------- */
 const accName=id=>{const a=(B().acc||[]).find(x=>x.id===id);return a?a.n:''};
 function accBal(a){if(a.base==null)return null;const t0=a.bts||0;let v=a.base;
-  const d0=t0?ymd(new Date(t0)):'';Object.values(S.tx).forEach(t=>{if(t.ac===a.id&&(t.ts||0)>t0&&t.d>=d0)v+=t.t==='in'?t.amt:-t.amt});
+  const d0=t0?ymd(new Date(t0)):'';Object.values(S.tx).forEach(t=>{if(t.cat!==SA&&t.ac===a.id&&(t.ts||0)>t0&&t.d>=d0)v+=t.t==='in'?t.amt:-t.amt});
   Object.values(S.mv).forEach(m=>{if((m.ts||0)>t0){if(m.to===a.id)v+=m.amt;if(m.from===a.id)v-=m.amt}});return v}
 function renderAccStrip(){const acc=B().acc||[];const el=$('#accStrip');if(!acc.length){el.innerHTML='';$('#rAcc').innerHTML='';return}
   const bs=acc.map(accBal),tot=bs.reduce((s,v)=>s+(v||0),0);
@@ -658,7 +669,7 @@ $('#rstAll').onclick=()=>{const n=Object.keys(S.tx).length+Object.keys(S.inv).le
   <button class="btn w" id="xBak">Cadangkan dulu</button><div class="row" style="margin-top:8px"><button class="btn g sp" id="xNo">Batal</button><button class="btn r sp" id="xYes">Hapus semua</button></div>`;
   $('#xBak').onclick=shareBackup;$('#xNo').onclick=close;let armed=false;
   $('#xYes').onclick=e=>{if(!armed){armed=true;e.target.textContent='Yakin? Ketuk lagi';return}
-    try{[LK,BK,PK,DK,AK].forEach(k=>localStorage.removeItem(k))}catch(err){}S.tx={};S.inv={};S.mv={};S.budget=null;S.prices={};S.month=curP();render();showLast();renderBakNote();close();location.hash='#catat';openWelcome()};open()};
+    try{[LK,BK,PK,DK,AK,MK].forEach(k=>localStorage.removeItem(k))}catch(err){}S.tx={};S.inv={};S.mv={};S.budget=null;S.prices={};S.month=curP();render();showLast();renderBakNote();close();location.hash='#catat';openWelcome()};open()};
 const showLast=()=>{let t='';try{t=localStorage.getItem(BK)||''}catch(e){}$('#lastBak').textContent=t?'Cadangan terakhir: '+new Date(t).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'Belum pernah unduh cadangan.'};
 $('#bak').onclick=()=>{dl(`budget-cadangan-${today()}.json`,JSON.stringify(snapshot(),null,1),'application/json');markBak();$('#csvMsg').textContent='File cadangan diunduh. Simpan di Google Drive.'};
 $('#csvDl').onclick=()=>{dl(`budget-transaksi-${today()}.csv`,'﻿'+csvText(),'text/csv');$('#csvMsg').textContent='CSV diunduh, bisa dibuka di Excel.'};

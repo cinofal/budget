@@ -1,6 +1,6 @@
 // Service worker: menyimpan file aplikasi di HP supaya bisa dibuka tanpa internet.
 // Setiap kali index.html diubah, naikkan angka VERSI supaya HP mengambil versi baru.
-const VERSI = 'budget-v8';
+const VERSI = 'budget-v10';
 const FILES = [
   './',
   './index.html',
@@ -30,7 +30,7 @@ self.addEventListener('fetch', e => {
   // Halaman utama: coba internet dulu (dapat versi terbaru), kalau offline pakai simpanan.
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' }) // selalu cek ke server, jangan pakai salinan lama browser
         .then(res => { const copy = res.clone(); caches.open(VERSI).then(c => c.put('./index.html', copy)); return res; })
         .catch(() => caches.match('./index.html'))
     );
