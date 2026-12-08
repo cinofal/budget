@@ -1,6 +1,6 @@
 // Service worker: menyimpan file aplikasi di HP supaya bisa dibuka tanpa internet.
 // Setiap kali index.html diubah, naikkan angka VERSI supaya HP mengambil versi baru.
-const VERSI = 'budget-v13';
+const VERSI = 'budget-v14';
 const FILES = [
   './',
   './index.html',
