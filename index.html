@@ -364,7 +364,8 @@ function warnAfter(t){if(t.t!=='out')return;const m=txPeriod(t),list=monthTx(m),
 const modalSum=()=>(B().acc||[]).reduce((s,a)=>s+(a.base==null?0:Math.max(0,a.base)),0);
 const MK='budget-bulanan-modaldismiss';
 function useModal(){const m=S.month,amt=modalSum();if(!amt)return;
-  put('tx',uid(),{t:'in',amt,cat:SA,pay:'Lainnya',note:'Saldo rekening dipakai sebagai modal',d:pRange(m)[0],ts:Date.now()})}
+  const [a,b]=pRange(m),bts=Math.max(0,...(B().acc||[]).map(x=>x.bts||0)),sd=bts?ymd(new Date(bts)):today(),d=sd<a?a:sd>b?b:sd;
+  put('tx',uid(),{t:'in',amt,cat:SA,pay:'Lainnya',note:'Saldo rekening per '+parseD(sd).toLocaleDateString('id-ID',{day:'numeric',month:'short'}),d,ts:Date.now()})}
 const modalOffer=list=>S.month===curP()&&!list.some(t=>t.t==='in')&&modalSum()>0;
 function renderPayNote(list){
   const el=$('#payNote'),cur=curP();let h='';
