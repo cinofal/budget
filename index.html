@@ -105,6 +105,7 @@ h1{font:800 26px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.
   <form class="quick" id="quick" autocomplete="off"><input id="qIn" placeholder="Ketik cepat: makan siang 25rb qris" aria-label="Ketik cepat transaksi" enterkeyhint="done"><button aria-label="Catat"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
   <div class="trio" id="trio"></div>
   <div id="accStrip"></div>
+  <div id="saveBox"></div>
   <div class="sh"><b>Transaksi</b><span id="txCount"></span></div>
   <div id="txList"></div>
 </section>
@@ -120,6 +121,7 @@ h1{font:800 26px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.
   <h1>Rekap</h1>
   <div class="trio" id="rTrio"></div>
   <div id="rAcc"></div>
+  <div id="rSave"></div>
   <div class="sh"><b>Porsi 50/30/20</b><span id="rAllocSub">dari pemasukan bulan ini</span></div>
   <div class="card" id="rAlloc"></div>
   <div class="sh"><b>Per kategori</b><span id="rCatSub"></span></div>
@@ -133,7 +135,7 @@ h1{font:800 26px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.
     <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn g" id="bak">Unduh file</button><label class="btn g" style="display:grid;place-items:center">Pulihkan<input type="file" id="restore" accept=".json,application/json" class="hide"></label></div>
     <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn g" id="csvDl">Unduh CSV</button><button class="btn g" id="csv">Salin CSV</button></div>
     <button class="link" id="howMove">Cara pindah ke HP baru →</button><br><button class="link" id="replayTut" style="padding-top:6px">Lihat tutorial lagi →</button>
-    <div class="sm mut" id="csvMsg" style="margin-top:10px"></div><div class="sm mut" id="lastBak"></div><div class="sm mut" style="margin-top:6px">Versi aplikasi: 8 Des 2026 v3 (peringatan & biaya admin)</div>
+    <div class="sm mut" id="csvMsg" style="margin-top:10px"></div><div class="sm mut" id="lastBak"></div><div class="sm mut" style="margin-top:6px">Versi aplikasi: 8 Des 2026 v4 (sinkron tabungan)</div>
   </div>
   <div class="sh"><b>Atur ulang</b></div>
   <div class="card">
@@ -317,7 +319,7 @@ function renderHome(list,T,P,G){
     hero.innerHTML=`<div class="lbl">Sisa anggaran ${S.month===cur?pl:mLabel(S.month)}</div><div class="big num ${sisa<0?'neg':''}">${rp(sisa)}</div><div class="sm mut">terpakai ${rp(T.o)} dari ${rp(P.alok)}</div>${daily}
     <div class="groups">${GROUPS.map(k=>{const b=P.g[k],u=G[k],f=b?u/b:(u?1:0);return `<div class="grp"><div class="row"><span class="dot" style="background:${GCOL[k]}"></span><b>${k}</b><span class="sp"></span><span class="num ${f>1?'over':'mut'}">${rp(u)} / ${rp(b)}</span></div><div class="meter"><i style="width:${Math.min(100,f*100)}%;background:${f>1?'var(--red)':GCOL[k]}"></i></div></div>`}).join('')}</div>`}
   $('#trio').innerHTML=`<div><span>Masuk</span><b class="num" style="color:var(--tb)">${rp(T.i)}</b></div><div><span>Keluar</span><b class="num">${rp(T.o)}</b></div><div><span>Selisih</span><b class="num ${T.i-T.o<0?'over':''}">${rp(T.i-T.o)}</b></div>`;
-  renderAccStrip();
+  renderAccStrip();renderSave();
   $('#txCount').textContent=list.length?list.length+' transaksi':'';
   if(!list.length){$('#txList').innerHTML=`<div class="list"><div class="empty"><b>Belum ada transaksi</b>Ketuk tombol <b style="display:inline;font-size:inherit">+</b> di bawah untuk mencatat yang pertama.</div></div>`;return}
   const days={};list.forEach(t=>(days[t.d]=days[t.d]||[]).push(t));
@@ -349,12 +351,13 @@ function warnings(list,P,G){
   (B().acc||[]).forEach(a=>{const v=accBal(a);if(v!=null&&v<0)W.push({lv:'r',t:`Saldo <b>${esc(a.n)}</b> minus ${rp(-v)}`,s:'cek lagi di aplikasi bank lalu ketuk Samakan'})});
   if(S.month===curP()){const left=dayDiff(today(),pRange(S.month)[1])+1,spend=(P.g.Kebutuhan+P.g.Keinginan)-(G.Kebutuhan+G.Keinginan),td=list.filter(t=>t.t==='out'&&t.d===today()&&grpOf(t.cat)!=='Tabungan'&&t.cat!==ADM).reduce((s,t)=>s+t.amt,0),safe=(spend+td)/left;
     if(P.alok&&td>0&&safe>0&&td>safe)W.push({lv:'o',t:`Belanja hari ini ${rp(td)}, lebih dari jatah aman ${rp(safe)}`,s:'jatah hari-hari berikutnya jadi lebih kecil'})}
+  if(S.month===curP()){const u=efUsage();if(u&&u.owe>0)W.push({lv:'r',t:`Dana darurat terpakai <b>${rp(u.owe)}</b>`,s:`isi ulang ke ${esc(u.a.n)} (Tabungan → Isi ulang)`})}
   return W.sort((a,b)=>(a.lv==='r'?0:1)-(b.lv==='r'?0:1));
 }
 function renderWarn(list,P,G){const W=P.alok?warnings(list,P,G):[];const el=$('#warnBox');
   el.innerHTML=W.length?`<div class="sh" style="margin-top:18px"><b>Peringatan</b><span>${W.length}</span></div><div class="wl" style="margin-top:0">${W.map(w=>`<div class="w"><i class="${w.lv}">!</i><div class="sp">${w.t}<div class="sm mut">${w.s}</div></div></div>`).join('')}</div>`:''}
 function toast(html,lv){const b=$('#toastBox');b.innerHTML=`<div class="toast ${lv||'warn'}" role="status"><span class="sp">${html}</span><button class="x" aria-label="Tutup">×</button></div>`;b.querySelector('.x').onclick=()=>b.innerHTML='';clearTimeout(toast.t);toast.t=setTimeout(()=>b.innerHTML='',7000)}
-function warnAfter(t){if(t.t!=='out')return;const m=txPeriod(t),list=monthTx(m),p=B().phase,r=B().pos.find(x=>x.n===t.cat);
+function warnAfter(t){if(t.t!=='out')return;{const ea=roleAcc('darurat');if(ea&&t.ac===ea.id&&t.cat!==ADM&&posTarget(t.cat)!==ea.id)return toast(`Diambil dari dana darurat (<b>${esc(ea.n)}</b>). Jangan lupa isi ulang ${rp(t.amt)} lewat kartu Tabungan.`,'bad')}const m=txPeriod(t),list=monthTx(m),p=B().phase,r=B().pos.find(x=>x.n===t.cat);
   if(r&&r.k!=='Tabungan'){const b=val(r,p),u=list.filter(x=>x.t==='out'&&x.cat===r.n).reduce((s,x)=>s+x.amt,0);
     if(b&&u>b)return toast(`<b>${esc(r.n)}</b> lewat anggaran ${rp(u-b)}. Terpakai ${rp(u)} dari ${rp(b)}.`,'bad');
     if(b&&u>=b*warnPct()/100)return toast(`<b>${esc(r.n)}</b> sudah ${Math.round(u/b*100)}% (${rp(u)} dari ${rp(b)}). Sisa ${rp(b-u)} sampai ${payD()>1?'gajian':'akhir bulan'}.`)}
@@ -400,12 +403,14 @@ function renderAnggaran(){
   const b=B(),ep=S.plan||b.phase,P=plan(ep);
   document.querySelectorAll('#planSeg button').forEach(x=>x.classList.toggle('on',x.dataset.p===ep));
   $('#planNote').innerHTML=ep!==b.phase?`<div class="note"><span class="sp">Rencana ini belum dipakai untuk Beranda & Rekap.</span><button class="btn" id="activate">Pakai</button></div>`:'';
+  setTimeout(()=>{const ae=$('#aEf');if(ae)ae.onchange=()=>{const v=parseInt(ae.value,10),nb=clone(B());if(v>=1&&v<=24)nb.efMonths=v;else delete nb.efMonths;saveBudget(nb)}});
   setTimeout(()=>{const aw=$('#aWarn');if(aw)aw.onchange=()=>{const v=parseInt(aw.value,10),nb=clone(B());if(v>=50&&v<=100)nb.warnPct=v;else delete nb.warnPct;saveBudget(nb)}});
   setTimeout(()=>{const ap=$('#aPay');if(ap)ap.onchange=()=>{const v=parseInt(ap.value,10),nb=clone(B());if(v>=2&&v<=31)nb.payday=v;else delete nb.payday;saveBudget(nb)}});
   if($('#activate'))$('#activate').onclick=()=>{const nb=clone(b);nb.phase=ep;saveBudget(nb)};
   $('#aSum').innerHTML=`<div class="kv"><span class="mut">Penerimaan bersih</span><b class="num">${rp(P.inc)}</b><span class="mut">Dialokasikan</span><b class="num">${rp(P.alok)}</b><span class="mut">Belum dialokasikan</span><b class="num" style="color:${P.buf<0?'var(--red)':'var(--tb)'}">${rp(P.buf)}</b></div>
    <div class="alloc">${GROUPS.map(k=>`<i style="width:${P.inc?Math.min(100,P.g[k]/P.inc*100):0}%;background:${GCOL[k]}"></i>`).join('')}</div>
    <div class="row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><div class="sp"><b>Gajian tiap tanggal</b><div class="sm mut">${payD()>1?'Periode sekarang: '+esc(rangeLbl(curP())):'Ikut bulan kalender (tgl 1 – akhir bulan)'}</div></div><input id="aPay" class="num" inputmode="numeric" maxlength="2" value="${payD()>1?payD():''}" placeholder="1" aria-label="Tanggal gajian" style="width:72px;flex:none;text-align:center;font-weight:700;background:var(--soft);border:0"></div>
+   <div class="row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><div class="sp"><b>Target dana darurat</b><div class="sm mut">${efMonths()} × kebutuhan bulanan = ${rp(efTarget())}</div></div><input id="aEf" class="num" inputmode="numeric" maxlength="2" value="${efMonths()}" aria-label="Target dana darurat dalam bulan" style="width:60px;flex:none;text-align:center;font-weight:700;background:var(--soft);border:0"><span class="mut" style="flex:none">bulan</span></div>
    <div class="row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><div class="sp"><b>Peringatan saat terpakai</b><div class="sm mut">mis. 90% → anggaran makan Rp1.700.000 diperingatkan mulai Rp1.530.000</div></div><input id="aWarn" class="num" inputmode="numeric" maxlength="3" value="${warnPct()}" aria-label="Persen peringatan" style="width:60px;flex:none;text-align:center;font-weight:700;background:var(--soft);border:0"><span class="mut" style="flex:none">%</span></div>
    <div class="sm mut" style="margin-top:10px">${P.buf<0?'Alokasi melebihi penerimaan, kurangi beberapa pos.':P.inc?'Sisa yang belum dialokasikan jadi cadangan dan dihitung sebagai tabungan.':'Isi pemasukan di bawah untuk mulai.'}</div>`;
   const ai=(kind,i,v)=>`<input class="amt num" inputmode="numeric" data-k="${kind}" data-i="${i}" data-f="${ep}" value="${v?Number(v).toLocaleString('id-ID'):''}" placeholder="0" aria-label="Nominal">`;
@@ -418,8 +423,45 @@ function renderAnggaran(){
 
 /* ---------- pembagian gaji ke rekening ---------- */
 const accName=id=>{const a=(B().acc||[]).find(x=>x.id===id);return a?a.n:''};
+/* rekening tabungan: dana darurat & investasi */
+const efMonths=()=>{const v=+(S.budget&&S.budget.efMonths);return v>=1&&v<=24?v:6};
+const efTarget=()=>efMonths()*plan(B().phase).g.Kebutuhan;
+const efPos=()=>{const a=roleAcc('darurat');return B().pos.find(r=>r.k==='Tabungan'&&a&&posTarget(r.n)===a.id)||B().pos.find(r=>/darurat/i.test(r.n))};
+function efUsage(){const a=roleAcc('darurat');if(!a)return null;const[s,e]=pRange(curP());let used=0,refill=0;
+  Object.values(S.tx).forEach(t=>{if(!t.d||t.d<s||t.d>e||t.t!=='out')return;
+    if(t.ac===a.id&&t.cat!==ADM&&posTarget(t.cat)!==a.id)used+=t.amt;
+    else if(t.ac!==a.id&&posTarget(t.cat)===a.id&&/isi ulang/i.test(t.note||''))refill+=t.amt});
+  Object.values(S.mv).forEach(m=>{if(m.d>=s&&m.d<=e&&m.from===a.id)used+=m.amt});
+  return{a,used,refill,owe:Math.max(0,used-refill)}}
+function portVal(){let nv=0;portfolio().forEach(h=>{if(h.qty<=1e-9)return;const mult=h.ins==='Saham'?100:1,pr=Number(S.prices[h.k])||0;nv+=pr?h.qty*mult*pr:h.cost});return nv}
+function refillTx(){const u=efUsage(),p=efPos();if(!u)return;openTx(null,{t:'out',amt:u.owe||0,cat:p?p.n:'',note:'Isi ulang dana darurat',...((B().acc||[]).length?{ac:accRoles(B()).pay}:{})})}
+function renderSave(){const el=$('#saveBox'),acc=B().acc||[];
+  if(!acc.length||!B().pos.length){el.innerHTML='';$('#rSave').innerHTML='';return}
+  const ea=roleAcc('darurat'),ia=roleAcc('investasi'),eb=ea?accBal(ea):null,ib=ia?accBal(ia):null,tg=efTarget(),u=efUsage(),pv=portVal(),keb=plan(B().phase).g.Kebutuhan;
+  let ef;
+  if(!ea)ef=`<div class="sm mut">Belum ada rekening dana darurat. Ketuk ⋯ di rekeningnya (tab Anggaran) → Fungsi tabungan → Dana darurat.</div>`;
+  else if(eb==null)ef=`<div class="row"><span class="sp sm mut">Isi saldo ${esc(ea.n)} dulu supaya progresnya terlihat.</span><button class="btn g" data-accs="${acc.indexOf(ea)}" style="min-height:38px;flex:none">Isi saldo</button></div>`;
+  else{const f=tg?Math.max(0,eb)/tg:0;ef=`<div class="row" style="margin-bottom:6px"><span class="sp"><b class="num">${rp(eb)}</b><span class="sm mut"> dari target ${rp(tg)}</span></span><span class="sm num ${f>=1?'up':'mut'}">${tg?Math.floor(f*100)+'%':''}</span></div>
+    <div class="meter"><i style="width:${Math.min(100,f*100)}%;background:${f>=1?'var(--tb)':'var(--kb)'}"></i></div>
+    <div class="sm mut" style="margin-top:6px">${keb?`Cukup untuk ±${(Math.max(0,eb)/keb).toFixed(1).replace('.',',')} bulan kebutuhan · target ${efMonths()} bulan`:'Isi anggaran Kebutuhan untuk menghitung target.'}</div>`}
+  const owe=u&&u.owe>0?`<div class="bnote" style="background:light-dark(#fdecea,#3a1a17);margin-top:12px"><span class="sp"><b>Dana darurat terpakai ${rp(u.owe)}</b> ${payD()>1?'periode':'bulan'} ini. Isi ulang ke ${esc(u.a.n)} supaya kembali aman.</span><button class="btn" data-refill="1">Isi ulang</button></div>`:'';
+  const inv=`<div class="kv" style="margin-top:4px"><span class="mut">Uang di ${ia?esc(ia.n):'rekening investasi'}</span><b class="num">${ib==null?'–':rp(ib)}</b><span class="mut">Nilai aset (tab Investasi)</span><b class="num">${rp(pv)}</b><span><b>Total investasi</b></span><b class="num">${rp((ib||0)+pv)}</b></div>`;
+  const html=`<div class="sh" style="margin-top:18px"><b>Tabungan</b><span>${ea?esc(ea.n):''}${ea&&ia?' · ':''}${ia?esc(ia.n):''}</span></div>
+  <div class="card"><div class="row" style="margin-bottom:10px">${ico('Dana darurat','Tabungan')}<b class="sp">Dana darurat</b></div>${ef}${owe}
+  <div style="height:1px;background:var(--line);margin:16px 0"></div>
+  <div class="row" style="margin-bottom:8px">${ico('Investasi','Tabungan')}<b class="sp">Investasi</b><a href="#investasi" class="sm" style="color:var(--acc);font-weight:700;text-decoration:none">Portofolio →</a></div>${inv}</div>`;
+  el.innerHTML=html;$('#rSave').innerHTML=html;
+  document.querySelectorAll('[data-refill]').forEach(x=>x.onclick=refillTx);
+  document.querySelectorAll('#saveBox [data-accs],#rSave [data-accs]').forEach(x=>x.onclick=()=>openAcc(+x.dataset.accs,true))}
+const roleAcc=role=>{const b=B(),acc=b.acc||[],a=acc.find(x=>x.role===role);if(a)return a;if(acc.some(x=>x.role===role))return null;
+  const re=role==='darurat'?/darurat|tabung/:/invest|saham|reksa|emas/,p=b.pos.find(r=>r.ac&&re.test(r.n.toLowerCase()));return p?acc.find(x=>x.id===p.ac&&x.role!=='none'&&!x.role)||null:null};
+function posTarget(cat){const b=B(),r=b.pos.find(x=>x.n===cat);if(!r||r.k!=='Tabungan')return null;
+  if((b.acc||[]).some(a=>a.id===r.ac))return r.ac;const n=r.n.toLowerCase(),a=/invest|saham|reksa|emas/.test(n)?roleAcc('investasi'):/darurat|tabung/.test(n)?roleAcc('darurat'):null;return a?a.id:null}
 function accBal(a){if(a.base==null)return null;const t0=a.bts||0;let v=a.base;
-  const d0=t0?ymd(new Date(t0)):'';Object.values(S.tx).forEach(t=>{if(t.cat!==SA&&t.ac===a.id&&(t.ts||0)>t0&&t.d>=d0)v+=t.t==='in'?t.amt:-t.amt});
+  const d0=t0?ymd(new Date(t0)):'';Object.values(S.tx).forEach(t=>{if(t.cat===SA||(t.ts||0)<=t0||t.d<d0)return;
+    if(t.ac===a.id)v+=t.t==='in'?t.amt:-t.amt;
+    else if(t.t==='out'&&posTarget(t.cat)===a.id)v+=t.amt});  /* setoran tabungan dari rekening lain masuk ke rekening tujuannya */
+  Object.values(S.inv).forEach(t=>{if(t.ac===a.id&&(t.ts||0)>t0&&t.d>=d0)v+=t.j==='Beli'?-t.v:t.v});
   Object.values(S.mv).forEach(m=>{if((m.ts||0)>t0){if(m.to===a.id)v+=m.amt;if(m.from===a.id)v-=m.amt}});return v}
 function renderAccStrip(){const acc=B().acc||[];const el=$('#accStrip');if(!acc.length){el.innerHTML='';$('#rAcc').innerHTML='';return}
   const bs=acc.map(accBal),tot=bs.reduce((s,v)=>s+(v||0),0);
@@ -467,7 +509,7 @@ function openAccSetup(base,after){
   $('#asGo').onclick=()=>{const ix=[...Array(nF).keys()],nm=ix.map(i=>$('#as'+i).value.trim()),bl=ix.map(i=>$('#ab'+i).value.trim()),ad=ix.map(i=>num($('#aa'+i).value));
     if(!nm[0]){$('#asErr').textContent=bl.some(x=>x)||nm.some(x=>x)?'Isi nama rekening utama (tempat gaji masuk).':(wel?'Isi minimal rekening utama, atau ketuk Lewati.':'Isi nama rekening utama (tempat gaji masuk).');return}
     const nb=base||clone(B()),now=Date.now(),a=nm.map((n,i)=>n?Object.assign({id:uid(),n},bl[i]?{base:num(bl[i]),bts:now}:{},ad[i]?{adm:ad[i],admFrom:today()}:{}):null);
-    nb.acc=a.filter(Boolean);nb.payAc=nb.sisaAc=a[0].id;
+    nb.acc=a.filter(Boolean);nb.payAc=nb.sisaAc=a[0].id;if(a[1])a[1].role='darurat';if(a[2])a[2].role='investasi';
     nb.pos.forEach(r=>{const n=r.n.toLowerCase();if(a[1]&&/darurat|tabung/.test(n))r.ac=a[1].id;else if(a[2]&&/invest|saham|reksa|emas/.test(n))r.ac=a[2].id});
     ensureAdmPos(nb);fin(nb)};
   if(wel)$('#asSkip').onclick=()=>fin(base);
@@ -490,6 +532,9 @@ function openAcc(i,focusBal){
   <p class="sm mut" style="margin:4px 2px 0">Ketuk untuk memindahkan pos ke rekening ini. Pos yang tidak dipilih ikut rekening tempat gaji masuk.</p>
   <span class="lbl2" style="margin-top:14px">Peran</span>
   <div class="chips" style="flex-wrap:wrap"><button class="chip ${isPay?'on':''}" id="acPay">Gaji masuk ke sini</button><button class="chip ${R.sis===a.id?'on':''}" id="acSis">Terima sisa belum dialokasikan</button></div>
+  <span class="lbl2" style="margin-top:14px">Fungsi tabungan</span>
+  <div class="chips" style="flex-wrap:wrap">${(()=>{const cr=(roleAcc('darurat')||{}).id===a.id?'darurat':(roleAcc('investasi')||{}).id===a.id?'investasi':'';return [['darurat','Dana darurat'],['investasi','Investasi'],['','Rekening biasa']].map(([v,n])=>`<button class="chip ${cr===v?'on':''}" data-role="${v}">${n}</button>`).join('')})()}</div>
+  <p class="sm mut" style="margin:4px 2px 0">Setoran ke pos dana darurat atau investasi otomatis menambah saldo rekening ini.</p>
   <div class="row" style="margin-top:14px"><button class="btn r" id="acDel">Hapus rekening</button><button class="btn g sp" id="acOk">Selesai</button></div>`;
   const upd=f=>{const nb=clone(B());f(nb);saveBudget(nb);openAcc(i)};
   fmtIn($('#acBal'));
@@ -505,6 +550,8 @@ function openAcc(i,focusBal){
   if(focusBal==='new')setTimeout(()=>{$('#acName').select();$('#acName').focus()},250);else if(focusBal&&cur==null)setTimeout(()=>$('#acBal').focus(),250);
   sh.querySelectorAll('[data-pj]').forEach(x=>x.onclick=()=>upd(nb=>{const r=nb.pos[+x.dataset.pj];if(R.of(r)!==a.id)r.ac=a.id;else if(!isPay)delete r.ac}));
   $('#acPay').onclick=()=>upd(nb=>{nb.payAc=a.id});
+  sh.querySelectorAll('[data-role]').forEach(x=>x.onclick=()=>upd(nb=>{const v=x.dataset.role;nb.acc.forEach(y=>{if(v&&y.role===v)delete y.role});nb.acc[i].role=v||'none';
+    if(v){const re=v==='darurat'?/darurat|tabung/:/invest|saham|reksa|emas/;nb.pos.forEach(r=>{if(r.k==='Tabungan'&&re.test(r.n.toLowerCase()))r.ac=a.id})}}));
   $('#acSis').onclick=()=>upd(nb=>{nb.sisaAc=a.id});
   let armed=false;$('#acDel').onclick=e=>{if(!armed){armed=true;e.target.textContent='Yakin hapus?';return}
     const nb=clone(B());nb.acc.splice(i,1);nb.pos.forEach(r=>{if(r.ac===a.id)delete r.ac});if(nb.payAc===a.id)delete nb.payAc;if(nb.sisaAc===a.id)delete nb.sisaAc;if(!nb.acc.length)delete nb.acc;saveBudget(nb);close()};
@@ -582,17 +629,19 @@ function openTx(id,pre){
 }
 function openInv(id){
   const o=id?S.inv[id]:{j:'Beli',ins:'Saham',kode:'',plat:'',q:'',v:0,d:today()};
+  const ACC=B().acc||[],ia=roleAcc('investasi'),jac=id?(o.ac||''):(ia?ia.id:'');
   sh.innerHTML=`<b style="font-size:20px;font-weight:800">${id?'Ubah':'Catat'} transaksi investasi</b>
   <span class="lbl2">Jenis</span><div class="chips" id="jJ">${JENIS.map(x=>`<button class="chip ${x===o.j?'on':''}" data-v="${x}">${x}</button>`).join('')}</div>
   <span class="lbl2">Instrumen</span><div class="chips" id="jI">${INS.map(x=>`<button class="chip ${x===o.ins?'on':''}" data-v="${x}">${x}</button>`).join('')}</div>
   <div class="f2"><label><span class="lbl2">Kode / nama</span><input id="jK" value="${esc(o.kode)}" placeholder="BBCA" autocapitalize="characters"></label><label><span class="lbl2">Platform</span><input id="jP" value="${esc(o.plat)}" placeholder="opsional"></label></div>
   <div class="f2"><label><span class="lbl2">Jumlah (lot/unit/gram)</span><input id="jQ" inputmode="decimal" value="${esc(o.q)}" placeholder="1"></label><label><span class="lbl2">Nilai transaksi (Rp)</span><input id="jV" inputmode="numeric" value="${o.v?o.v.toLocaleString('id-ID'):''}" placeholder="880.000"></label></div>
   <label><span class="lbl2">Tanggal</span><input id="jD" type="date" value="${esc(o.d)}"></label>
+  ${ACC.length?`<span class="lbl2">Rekening</span><div class="chips" id="jA">${ACC.map(a=>[a.id,a.n]).concat([['','Tidak dicatat']]).map(([v,n])=>`<button class="chip ${jac===v?'on':''}" data-v="${esc(v)}">${esc(n)}</button>`).join('')}</div><p class="sm mut" style="margin:4px 2px 0">Beli mengurangi saldo rekening ini; jual, dividen, dan kupon menambahnya.</p>`:''}
   <p class="sm mut" style="margin:10px 2px 0">Saham dihitung per lot (1 lot = 100 lembar). Dividen cukup isi nilainya.</p>
   <div class="row" style="margin-top:14px">${id?'<button class="btn r" id="jDel">Hapus</button>':''}<button class="btn sp" id="jSave">Simpan</button></div><div id="jErr" class="sm" style="color:var(--red);margin-top:6px;text-align:center"></div>`;
-  ['#jJ','#jI'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;$(s).querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))}));
+  ['#jJ','#jI','#jA'].filter(s=>$(s)).forEach(s=>$(s).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;$(s).querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))}));
   fmtIn($('#jV'));
-  $('#jSave').onclick=()=>{const t={j:$('#jJ .on').dataset.v,ins:$('#jI .on').dataset.v,kode:$('#jK').value.trim().toUpperCase(),plat:$('#jP').value.trim(),q:dec($('#jQ').value),v:num($('#jV').value),d:$('#jD').value,ts:o.ts||Date.now()};
+  $('#jSave').onclick=()=>{const t={j:$('#jJ .on').dataset.v,ins:$('#jI .on').dataset.v,kode:$('#jK').value.trim().toUpperCase(),plat:$('#jP').value.trim(),q:dec($('#jQ').value),v:num($('#jV').value),d:$('#jD').value,ts:o.ts||Date.now()};const ja=$('#jA .on');if(ja&&ja.dataset.v)t.ac=ja.dataset.v;
     if(!t.kode||!t.v||!t.d||((t.j==='Beli'||t.j==='Jual')&&!t.q)){$('#jErr').textContent='Lengkapi kode, jumlah, nilai, dan tanggal.';return}put('inv',id||uid(),t);close()};
   if(id){let armed=false;$('#jDel').onclick=e=>{if(!armed){armed=true;e.target.textContent='Yakin hapus?';return}del('inv',id);close()}}
   open();

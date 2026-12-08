@@ -119,7 +119,17 @@ Aplikasi memperingatkan kalau pengeluaran mendekati atau melewati anggaran. Bata
 - **Admin bulanan**: isi saat membuat atau menambah rekening (layar sambutan, **Atur rekening**, **+ Tambah rekening**), atau lewat **⋯** di rekening → **Biaya admin bulanan** (jumlah + tanggal potong; kosong = akhir bulan). Aplikasi mencatatnya otomatis tiap bulan sebagai pengeluaran "Biaya admin bank" dari rekening itu, dan pos "Biaya admin bank" ditambahkan ke Kebutuhan. Kalau satu catatan otomatis dihapus, tidak dibuat ulang.
 - **Admin transfer**: saat memilih **Transfer bank**, pilih biaya adminnya (Rp2.500 BI-FAST, Rp6.500 online, atau isi sendiri). Biaya itu dicatat sebagai transaksi terpisah dan mengurangi saldo rekening yang sama.
 
-### g. Pembagian gaji ke rekening (opsional)
+### g. Tabungan: dana darurat & investasi
+Kartu **Tabungan** di Beranda dan Rekap menyatukan dana darurat dan investasi.
+
+- **Rekening tabungan**: saat Atur rekening, rekening ke-2 otomatis jadi *Dana darurat* dan ke-3 jadi *Investasi*. Bisa diubah lewat **⋯** di rekening → **Fungsi tabungan**.
+- **Setoran otomatis masuk**: catat pengeluaran kategori "Dana darurat" atau "Investasi" dari rekening utama (mis. BRI) → saldo BRI berkurang dan saldo rekening tabungannya (mis. BSI/Jago) bertambah. Kalau sudah pakai tombol **Sudah ditransfer semua** saat gajian, setoran bulanan itu tidak perlu dicatat lagi.
+- **Investasi terhubung ke rekening**: di tab Investasi pilih **Rekening**. Beli mengurangi saldo rekening itu; jual, dividen, dan kupon menambahnya.
+- **Progres dana darurat**: saldo dibanding target. Target = jumlah bulan × anggaran Kebutuhan bulanan (bawaan 6 bulan; ubah di kartu ringkasan tab Anggaran).
+- **Total investasi**: uang di rekening investasi + nilai aset di tab Investasi.
+- **Dana darurat terpakai**: pengeluaran yang diambil dari rekening dana darurat memunculkan notifikasi, peringatan di Beranda, dan tombol **Isi ulang** di kartu Tabungan. Tombol itu membuka slip setoran dengan jumlah yang terpakai; setelah disimpan, pengingatnya hilang.
+
+### h. Pembagian gaji ke rekening (opsional)
 Kalau gajimu dibagi ke beberapa rekening (misalnya BRI untuk kebutuhan, BSI untuk dana darurat, Bank Jago untuk investasi), atur di bagian **Pembagian gaji** paling bawah tab Anggaran.
 
 1. Ketuk **Atur rekening**, tulis nama rekening utama (tempat gaji masuk), rekening dana darurat, dan rekening investasi. Kosongkan yang tidak dipakai.
