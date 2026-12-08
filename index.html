@@ -149,8 +149,10 @@ h1{font:800 26px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.
     <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn g" id="bak">Unduh file</button><label class="btn g" style="display:grid;place-items:center">Pulihkan<input type="file" id="restore" accept=".json,application/json" class="hide"></label></div>
     <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn g" id="csvDl">Unduh CSV</button><button class="btn g" id="csv">Salin CSV</button></div>
     <button class="link" id="howMove">Cara pindah ke HP baru →</button><br><button class="link" id="replayTut" style="padding-top:6px">Lihat tutorial lagi →</button>
-    <div class="sm mut" id="csvMsg" style="margin-top:10px"></div><div class="sm mut" id="lastBak"></div><div class="sm mut" style="margin-top:6px">Versi aplikasi: 8 Des 2026 v7 (rekap per rekening)</div>
+    <div class="sm mut" id="csvMsg" style="margin-top:10px"></div><div class="sm mut" id="lastBak"></div><div class="sm mut" style="margin-top:6px">Versi aplikasi: 8 Des 2026 v8 (PIN & tutorial baru)</div>
   </div>
+  <div class="sh"><b>Keamanan</b></div>
+  <div class="card" id="secBox"></div>
   <div class="sh"><b>Atur ulang</b></div>
   <div class="card">
     <div class="row"><div class="sp"><b>Atur ulang anggaran</b><div class="sm mut">Anggaran dikosongkan dan layar sambutan muncul lagi. Transaksi tetap aman.</div></div><button class="btn g" id="rstB" style="flex:none">Atur ulang</button></div>
@@ -241,6 +243,14 @@ h1{font:800 26px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.
 .wl{background:var(--card);border-radius:20px;padding:4px 14px;margin-top:12px}.wl .w{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.wl .w:last-child{border-bottom:0}
 .wl .w i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;margin-top:1px}.wl .w i.o{background:var(--kns);color:var(--kn)}.wl .w i.r{background:light-dark(#fdecea,#3a1a17);color:var(--red)}
 </style>
+<style>
+.lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.ppad{text-align:center;padding:8px 0 4px}.ptitle{font-size:20px;font-weight:800}.psub{font-size:13px;color:var(--mut);margin-top:4px}
+.pdots{display:flex;gap:12px;justify-content:center;margin:22px 0 8px}.pdots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--mut)}.pdots i.on{background:var(--ink);border-color:var(--ink)}
+.pmsg{min-height:20px;font-size:13px;color:var(--red);font-weight:600}
+.pkeys{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center;margin-top:10px}.pkeys button{width:72px;height:72px;border-radius:50%;border:0;background:var(--card);font-size:26px;font-weight:600}.pkeys button:active{background:var(--soft)}
+</style>
+<div class="lock hide" id="lock" role="dialog" aria-modal="true" aria-label="Aplikasi terkunci"><div id="lockPad" class="ppad"></div><button class="link" id="lockForgot" style="margin-top:18px">Lupa PIN?</button></div>
 <div id="toastBox"></div>
 <div class="ov hide" id="ov"><div class="shw"><button class="shx" id="shx" aria-label="Tutup">×</button><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div></div>
 
@@ -798,15 +808,20 @@ function openMore(i){
 const TK='budget-bulanan-tutorial';
 function openTutorial(then){
   const pl=`<span class="plus" style="margin:0;width:48px;height:48px;border-radius:16px;box-shadow:none"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>`;
+  const QI={out:'<path d="M12 5v14M6 13l6 6 6-6"/>',in:'<path d="M12 19V5M6 11l6-6 6 6"/>',pay:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',goal:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'};
+  const qa=(k,n)=>`<span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600"><span class="qi" style="width:48px;height:48px;border-radius:16px;background:var(--soft);display:grid;place-items:center;color:var(--acc)"><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">${QI[k]}</svg></span>${n}</span>`;
+  const bar=(f,c)=>`<div class="meter"><i style="width:${f}%;background:${c}"></i></div>`;
   const S5=[
-   ['Catat secepat kirim chat','Tulis di kolom <b>Ketik cepat</b> di Beranda, misalnya “makan siang 25rb qris”. Jumlah, kategori, dan metode bayar terisi otomatis. Kamu tinggal cek lalu Simpan.',
-    `<div class="fake">makan siang 25rb qris<span class="k">→</span></div><div class="arrow">↓</div><div class="tx" style="background:var(--soft);border-radius:14px;padding:10px 12px;border:0">${ico('Makan','Kebutuhan')}<span class="t"><b>Makan siang</b><small>Makan · QRIS</small></span><span class="a num">−Rp25.000</span></div><div class="sm mut" style="text-align:center">Kenal: rb, jt, qris, gopay, ovo, dana, tunai, bca…</div>`],
-   ['Atau pakai tombol +','Tombol biru di tengah bawah membuka slip catat: ketik jumlah di keypad, ketuk ikon kategori, pilih tanggal dan metode bayar.',
-    `<div class="row" style="justify-content:center;gap:14px">${pl}<span class="mut">→</span><b style="font-size:30px;letter-spacing:-.03em">Rp25.000</b></div><div class="row" style="justify-content:center;gap:8px;margin-top:6px">${['Kos','Listrik','Makan','Transport','Hiburan'].map(n=>ico(n,grpOf(n)==='Keinginan'&&n!=='Hiburan'?'Kebutuhan':(n==='Hiburan'?'Keinginan':'Kebutuhan'))).join('')}</div><div class="sm mut" style="text-align:center">Pemasukan (gaji) juga lewat sini, pilih tab Pemasukan.</div>`],
-   ['Tahu berapa yang aman dipakai','Beranda menghitung sisa anggaran bulan ini dan berapa yang <b>aman dipakai per hari</b> sampai gajian berikutnya. Bar berubah merah kalau sudah lewat batas.',
-    `<div class="mut sm">Sisa anggaran bulan ini</div><b style="font-size:32px;letter-spacing:-.03em;line-height:1.05">Rp3.705.000</b><div class="daily" style="margin:0;align-self:flex-start">Aman dipakai <b>Rp104.375</b>/hari</div>${[['Kebutuhan',.45],['Keinginan',.2],['Tabungan',.0]].map(([k,f])=>`<div><div class="row sm" style="margin-bottom:4px"><span class="dot" style="background:${GCOL[k]}"></span>${k}</div><div class="meter"><i style="width:${f*100}%;background:${GCOL[k]}"></i></div></div>`).join('')}`],
-   ['Cek porsi 50/30/20','Di <b>Rekap</b> terlihat porsi gajimu untuk kebutuhan, keinginan, dan tabungan, plus kategori yang <b>cepat habis</b>. Anggaran bisa diubah kapan saja di tab Anggaran.',
-    `<div class="alloc" style="margin:0"><i style="width:48%;background:var(--kb)"></i><i style="width:18%;background:var(--kn)"></i><i style="width:34%;background:var(--tb)"></i></div><div class="leg">${[['Kebutuhan','48%','maks 50%',1],['Keinginan','18%','maks 30%',1],['Tabungan + sisa','34%','min 20%',1]].map(([k,v,t])=>`<div class="row"><span class="dot" style="background:${GCOL[k.split(' ')[0]]}"></span><span>${k}</span><span class="sp"></span><b>${v}</b><span class="pill ok">${t}</span></div>`).join('')}</div>`],
+   ['Catat secepat kirim chat','Tulis di kolom <b>Ketik cepat</b>, misalnya “makan siang 25rb qris” atau “pulsa 50rb bri”. Jumlah, kategori, cara bayar, dan rekening terisi sendiri. Kamu tinggal cek, lalu Simpan.',
+    `<div class="fake">makan siang 25rb qris<span class="k">→</span></div><div class="arrow">↓</div><div class="tx" style="background:var(--soft);border-radius:14px;padding:10px 12px;border:0">${ico('Makan','Kebutuhan')}<span class="t"><b>Makan siang</b><small>Makan · QRIS</small></span><span class="a num">−Rp25.000</span></div><div class="sm mut" style="text-align:center">Kenal: rb, jt, qris, gopay, ovo, dana, tunai, nama bank…</div>`],
+   ['Atau pakai tombol cepat','Di bawah kartu saldo ada <b>Pengeluaran</b>, <b>Pemasukan</b>, <b>Gajian</b>, dan <b>Target</b>. Tombol biru <b>+</b> di bawah juga membuka slip catat. Salah buka? Tutup dengan <b>×</b> atau <b>Batal</b>.',
+    `<div class="row" style="justify-content:space-around">${qa('out','Pengeluaran')}${qa('in','Pemasukan')}${qa('pay','Gajian')}${qa('goal','Target')}</div><div class="row" style="justify-content:center;gap:10px;margin-top:8px">${pl}<span class="mut sm">keypad, kategori, tanggal, rekening</span></div>`],
+   ['Tahu berapa yang aman dipakai','Kartu biru di Beranda menunjukkan sisa anggaran dan berapa yang <b>aman dipakai per hari</b> sampai gajian berikutnya. Kalau pengeluaran mendekati batas, muncul peringatan.',
+    `<div style="background:#1d3fbf;color:#fff;border-radius:18px;padding:14px 16px"><div class="sm" style="opacity:.8">Sisa anggaran periode ini</div><b style="font-size:28px;letter-spacing:-.03em;line-height:1.1">Rp4.807.000</b><div style="height:5px;border-radius:5px;background:rgba(255,255,255,.25);margin:8px 0"><i style="display:block;width:25%;height:100%;border-radius:5px;background:#fff"></i></div><div class="sm" style="background:rgba(255,255,255,.15);border-radius:10px;padding:6px 10px;display:inline-block">Aman dipakai <b>Rp193.941</b>/hari · gajian 17 hari lagi</div></div><div class="row sm" style="background:var(--kns);border-radius:12px;padding:8px 10px"><b style="color:var(--kn)">!</b><span>Makan sudah 94%, sisa Rp100.000</span></div>`],
+   ['Saldo rekening ikut jalan','Isi saldo tiap rekening dari aplikasi bank sekali saja (<b>Samakan</b>). Setelah itu saldo berubah sendiri dari yang kamu catat. Saat gajian, tab Anggaran menunjukkan berapa yang perlu ditransfer ke tiap rekening.',
+    `<div class="row" style="gap:8px">${[['BRI','Rp1.151.834'],['BSI','Rp1.543.852'],['Jago','Rp500.000']].map(([n,v])=>`<div style="flex:1;background:var(--soft);border-radius:12px;padding:10px"><div class="sm mut">${n}</div><b class="num" style="font-size:13px">${v}</b></div>`).join('')}</div><div style="background:var(--soft);border-radius:12px;padding:10px 12px" class="sm"><b>Saat gajian</b><div class="mut">Transfer Rp1.130.000 ke BSI · Rp500.000 ke Jago</div></div>`],
+   ['Nabung untuk yang kamu mau','Kartu <b>Tabungan</b> memantau dana darurat dan investasi. Mau beli HP, motor, atau rumah? Buat <b>Target</b>: aplikasi menghitung berapa bulan lagi, dan pos mana yang bisa dikurangi.',
+    `<div><div class="row sm" style="margin-bottom:6px"><b class="sp">Dana darurat</b><span class="mut">Rp1,5 jt dari Rp22,5 jt</span></div>${bar(7,'var(--kb)')}</div><div><div class="row sm" style="margin-bottom:6px"><b class="sp">Target: HP baru</b><span class="mut">Rp1,6 jt/bulan · Mei 2027</span></div>${bar(30,'var(--tb)')}</div><div><div class="row sm" style="margin-bottom:6px"><b class="sp">Target: Rumah</b><span class="mut">DP 20% · inflasi 3,5%/th</span></div>${bar(4,'var(--tb)')}</div>`],
    ['Datamu hanya di HP ini','Tidak ada akun dan tidak dikirim ke server mana pun. Karena itu, <b>cadangkan seminggu sekali</b> ke Google Drive atau WA. Aplikasi akan mengingatkanmu.',
     `<div style="align-self:center">${ico('Dana darurat','Tabungan').replace('class="ic','style="width:64px;height:64px;border-radius:20px" class="ic')}</div><div class="btn w" style="display:grid;place-items:center">Cadangkan ke Drive / WA</div><div class="sm mut" style="text-align:center">Ada di Rekap → Data & cadangan. Pindah HP? Pakai Pulihkan.</div>`]];
   locked=true;
@@ -925,7 +940,7 @@ $('#rstAll').onclick=()=>{const n=Object.keys(S.tx).length+Object.keys(S.inv).le
   <button class="btn w" id="xBak">Cadangkan dulu</button><div class="row" style="margin-top:8px"><button class="btn g sp" id="xNo">Batal</button><button class="btn r sp" id="xYes">Hapus semua</button></div>`;
   $('#xBak').onclick=shareBackup;$('#xNo').onclick=close;let armed=false;
   $('#xYes').onclick=e=>{if(!armed){armed=true;e.target.textContent='Yakin? Ketuk lagi';return}
-    try{[LK,BK,PK,DK,AK,MK].forEach(k=>localStorage.removeItem(k))}catch(err){}S.tx={};S.inv={};S.mv={};S.budget=null;S.prices={};S.month=curP();render();showLast();renderBakNote();close();location.hash='#catat';openWelcome()};open()};
+    try{[LK,BK,PK,DK,AK,MK,'budget-bulanan-pin'].forEach(k=>localStorage.removeItem(k))}catch(err){}S.tx={};S.inv={};S.mv={};S.budget=null;S.prices={};S.month=curP();render();showLast();renderBakNote();close();location.hash='#catat';openWelcome()};open()};
 const showLast=()=>{let t='';try{t=localStorage.getItem(BK)||''}catch(e){}$('#lastBak').textContent=t?'Cadangan terakhir: '+new Date(t).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'Belum pernah unduh cadangan.'};
 $('#bak').onclick=()=>{dl(`budget-cadangan-${today()}.json`,JSON.stringify(snapshot(),null,1),'application/json');markBak();$('#csvMsg').textContent='File cadangan diunduh. Simpan di Google Drive.'};
 $('#csvDl').onclick=()=>{dl(`budget-transaksi-${today()}.csv`,'﻿'+csvText(),'text/csv');$('#csvMsg').textContent='CSV diunduh, bisa dibuka di Excel.'};
@@ -944,7 +959,53 @@ function route(){const v=(location.hash||'#catat').slice(1);S.view=['catat','rek
   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===S.view));
   $('#topbar').style.visibility=S.view==='anggaran'||S.view==='investasi'?'hidden':'visible';
   if(S.view==='anggaran'){S.plan=B().phase;renderAnggaran()}window.scrollTo(0,0)}
-window.addEventListener('hashchange',route);route();render();
+/* ---------- kunci PIN (opsional) ----------
+   PIN tidak disimpan; yang disimpan hanya hash SHA-256 dengan salt acak.
+   Ini kunci layar, bukan enkripsi: data tetap tersimpan biasa di penyimpanan browser HP. */
+const PINK='budget-bulanan-pin';
+const pinCfg=()=>{try{return JSON.parse(localStorage.getItem(PINK)||'null')}catch(e){return null}};
+async function pinHash(salt,pin){const d=new TextEncoder().encode(salt+':'+pin);
+  if(window.crypto&&crypto.subtle){const h=await crypto.subtle.digest('SHA-256',d);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+  let h=2166136261;for(const b of d){h^=b;h=Math.imul(h,16777619)}return 'f'+(h>>>0).toString(16)}
+const newSalt=()=>{const a=new Uint8Array(16);(window.crypto||{getRandomValues:x=>x.map(()=>Math.random()*256|0)}).getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
+let hiddenAt=0,lockOn=false,fails=0,waitUntil=0;
+function pinPad(id,onDone,title,sub){
+  let v='';const el=$(id);
+  const draw=()=>{el.querySelector('.pdots').innerHTML=[0,1,2,3,4,5].map(i=>`<i class="${i<v.length?'on':''}"></i>`).join('')};
+  el.innerHTML=`<div class="ptitle">${title}</div><div class="psub">${sub||''}</div><div class="pdots"></div><div class="pmsg" aria-live="polite"></div>
+  <div class="pkeys">${['1','2','3','4','5','6','7','8','9','','0','del'].map(k=>k?`<button data-pk="${k}" aria-label="${k==='del'?'Hapus angka':k}">${k==='del'?'⌫':k}</button>`:'<span></span>').join('')}</div>`;
+  el.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const k=b.dataset.pk;if(Date.now()<waitUntil)return;
+    if(k==='del')v=v.slice(0,-1);else if(v.length<6)v+=k;draw();if(v.length===6){const x=v;v='';setTimeout(()=>{draw();onDone(x)},120)}});
+  draw();return{msg:t=>{el.querySelector('.pmsg').textContent=t}}}
+function showLock(){const c=pinCfg();if(!c||lockOn)return;lockOn=true;const L=$('#lock');L.classList.remove('hide');
+  const pad=pinPad('#lockPad',async pin=>{if(await pinHash(c.salt,pin)===c.hash){fails=0;lockOn=false;L.classList.add('hide');return}
+    fails++;if(fails>=5){waitUntil=Date.now()+30000;fails=0;pad.msg('5 kali salah. Coba lagi dalam 30 detik.')}else pad.msg('PIN salah')},'Masukkan PIN','Budget Bulanan terkunci');
+  $('#lockForgot').onclick=()=>{$('#lockPad').innerHTML=`<div class="ptitle">Lupa PIN?</div><div class="psub" style="max-width:300px;margin:8px auto 0">PIN tidak bisa dipulihkan. Satu-satunya cara: hapus semua data di HP ini, lalu pulihkan dari file cadangan terakhir.</div>
+    <button class="btn r w" id="lfDel" style="margin-top:20px">Hapus semua data</button><button class="btn g w" id="lfBack" style="margin-top:8px">Kembali</button>`;
+    let armed=false;$('#lfDel').onclick=e=>{if(!armed){armed=true;e.target.textContent='Yakin? Ketuk lagi';return}try{Object.keys(localStorage).filter(k=>k.startsWith('budget-bulanan')).forEach(k=>localStorage.removeItem(k))}catch(err){}location.reload()};
+    $('#lfBack').onclick=()=>{lockOn=false;showLock()}}}
+document.addEventListener('visibilitychange',()=>{const c=pinCfg();if(!c)return;
+  if(document.visibilityState==='hidden')hiddenAt=Date.now();
+  else if(hiddenAt&&Date.now()-hiddenAt>=(c.after??60)*1000)showLock()});
+function renderSec(){const c=pinCfg(),el=$('#secBox');if(!el)return;
+  el.innerHTML=c?`<div class="row"><div class="sp"><b>Kunci PIN aktif</b><div class="sm mut">Aplikasi minta PIN saat dibuka dan setelah ditinggal ${c.after?c.after>=60?c.after/60+' menit':c.after+' detik':'(langsung)'}.</div></div></div>
+    <span class="lbl2">Kunci lagi setelah ditinggal</span><div class="chips">${[[0,'Langsung'],[60,'1 menit'],[300,'5 menit']].map(([v,n])=>`<button class="chip ${(c.after??60)===v?'on':''}" data-after="${v}">${n}</button>`).join('')}</div>
+    <div class="row" style="flex-wrap:wrap;margin-top:10px"><button class="btn g sp" id="pinChange">Ganti PIN</button><button class="btn r sp" id="pinOff">Matikan</button></div>`
+   :`<div class="row"><div class="sp"><b>Kunci dengan PIN</b><div class="sm mut">Minta PIN 6 angka setiap aplikasi dibuka, supaya orang yang meminjam HP-mu tidak bisa melihat keuanganmu.</div></div><button class="btn" id="pinOn" style="flex:none">Aktifkan</button></div>`;
+  el.insertAdjacentHTML('beforeend','<p class="sm mut" style="margin:10px 0 0">PIN hanya mengunci tampilan. Data di HP dan file cadangan tidak dienkripsi, jadi simpan file cadangan di tempat yang aman.</p>');
+  if($('#pinOn'))$('#pinOn').onclick=()=>pinSetup();
+  if($('#pinChange'))$('#pinChange').onclick=()=>pinVerify(()=>pinSetup());
+  if($('#pinOff'))$('#pinOff').onclick=()=>pinVerify(()=>{try{localStorage.removeItem(PINK)}catch(e){}close();renderSec();toast('Kunci PIN dimatikan.')});
+  el.querySelectorAll('[data-after]').forEach(b=>b.onclick=()=>{const n={...pinCfg(),after:+b.dataset.after};try{localStorage.setItem(PINK,JSON.stringify(n))}catch(e){}renderSec()})}
+function pinSetup(){sh.innerHTML='<div id="setPad" class="ppad"></div>';open();let first='';
+  const step1=()=>{const p=pinPad('#setPad',pin=>{first=pin;step2()},'Buat PIN baru','6 angka. Jangan pakai tanggal lahir.')};
+  const step2=()=>{const p=pinPad('#setPad',async pin=>{if(pin!==first){step1();setTimeout(()=>$('#setPad .pmsg').textContent='PIN tidak sama, ulangi dari awal.',0);return}
+    const salt=newSalt(),hash=await pinHash(salt,pin),old=pinCfg();try{localStorage.setItem(PINK,JSON.stringify({salt,hash,after:old?old.after??60:60}))}catch(e){}close();renderSec();toast('Kunci PIN aktif. Jangan lupa PIN-nya.')},'Ulangi PIN','Ketik sekali lagi untuk memastikan.')};
+  step1()}
+function pinVerify(then){const c=pinCfg();if(!c)return then();sh.innerHTML='<div id="verPad" class="ppad"></div>';open();
+  const p=pinPad('#verPad',async pin=>{if(await pinHash(c.salt,pin)===c.hash)then();else p.msg('PIN salah')},'Masukkan PIN lama','')}
+
+window.addEventListener('hashchange',route);route();render();renderSec();showLock();
 {const n=applyAdmin();if(n)toast(`${n} biaya admin bank bulanan dicatat otomatis.`)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const n=applyAdmin();if(n)toast(`${n} biaya admin bank bulanan dicatat otomatis.`)}});
 if(!S.budget&&!Object.keys(S.tx).length){let seen=false;try{seen=!!localStorage.getItem(TK)}catch(e){}seen?openWelcome():openTutorial(openWelcome)}
